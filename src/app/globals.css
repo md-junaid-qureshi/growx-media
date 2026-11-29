@@ -5,13 +5,15 @@
 @layer base {
   :root {
     --bg: #F7FAF4;
-    --ink: #111B12;
-    --mut: #657064;
+    --ink: #0D1F12;
+    --mut: #55665A;
     --card: #FFFFFF;
-    --line: #E2ECE0;
+    --line: rgba(13, 31, 18, 0.12);
     --g: #168D1A;
     --dg: #0D4817;
     --lime: #B7EF5C;
+    --font-bricolage: "Bricolage Grotesque", "Figtree", system-ui, -apple-system, sans-serif;
+    --font-figtree: "Figtree", system-ui, -apple-system, sans-serif;
 
     --brand-green: #168D1A;
     --brand-green-hover: #117315;
@@ -38,6 +40,7 @@
   }
 
   body {
+    font-family: var(--font-figtree);
     color: var(--ink);
     background-color: var(--bg);
     -webkit-font-smoothing: antialiased;
@@ -639,6 +642,321 @@ html.lenis body {
   }
 }
 
+/* ==========================================================================
+   Crossing Bands (.xb) & Stats (.stats2)
+   ========================================================================== */
+
+/* crossing bands */
+.xb {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  margin-top: -10px;
+}
+
+.bd2 {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.bd2.a {
+  top: 40px;
+  background: var(--lime);
+  color: #0d1f12;
+  --star: #0d1f12;
+  transform: rotate(-2.4deg);
+  z-index: 1;
+}
+
+.bd2.b {
+  top: 98px;
+  background: var(--dg);
+  color: #ffffff;
+  --star: var(--lime);
+  transform: rotate(2.4deg);
+  z-index: 2;
+  box-shadow: 0 22px 40px -22px rgba(0, 0, 0, 0.55);
+}
+
+.trk {
+  display: flex;
+  gap: 44px;
+  width: max-content;
+  will-change: transform;
+  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.trk span {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.trk span::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: var(--star);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  flex-shrink: 0;
+}
+
+.trk .o {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--star);
+}
+
+@media (max-width: 700px) {
+  .xb {
+    height: 200px;
+  }
+  .bd2 {
+    height: 62px;
+  }
+  .bd2.a {
+    top: 32px;
+  }
+  .bd2.b {
+    top: 78px;
+  }
+  .trk {
+    font-size: 28px;
+    gap: 30px;
+  }
+  .trk span {
+    gap: 30px;
+  }
+  .trk span::after {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* stats */
+.stats2 {
+  padding: 60px 0 30px;
+}
+
+.stats2 .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.st {
+  position: relative;
+  container-type: inline-size;
+  padding-top: 26px;
+}
+
+.st .hl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.1s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.st.in .hl {
+  transform: scaleX(1);
+}
+
+.gfx {
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.st b {
+  display: block;
+  margin-top: 16px;
+  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: clamp(40px, 6vw, 80px);
+  font-size: 30cqw;
+}
+
+.st b.tx {
+  font-size: clamp(28px, 4vw, 52px);
+  font-size: 17.5cqw;
+}
+
+.st b em {
+  font-style: normal;
+  color: var(--g);
+}
+
+.st > span {
+  display: block;
+  margin-top: 12px;
+  color: var(--mut);
+  font-size: 15px;
+}
+
+.dg {
+  display: grid;
+  grid-template-columns: repeat(10, 7px);
+  gap: 5px;
+}
+
+.dg i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.dg i.on {
+  background: var(--g);
+  transform: scale(1.2);
+}
+
+.yb {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 48px;
+}
+
+.yb i {
+  width: 14px;
+  border-radius: 4px 4px 0 0;
+  background: var(--g);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.st.in .yb i {
+  transform: scaleY(1);
+}
+
+.yb i:nth-child(1) {
+  height: 28%;
+  transition-delay: 0.1s;
+}
+
+.yb i:nth-child(2) {
+  height: 46%;
+  transition-delay: 0.3s;
+}
+
+.yb i:nth-child(3) {
+  height: 64%;
+  transition-delay: 0.5s;
+}
+
+.yb i:nth-child(4) {
+  height: 82%;
+  transition-delay: 0.7s;
+}
+
+.yb i:nth-child(5) {
+  height: 100%;
+  background: none;
+  border: 2px dashed var(--g);
+  border-bottom: 0;
+  transition-delay: 0.9s;
+}
+
+.ring {
+  width: 64px;
+  height: 64px;
+  animation: spinr 18s linear infinite;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+  outline: none !important;
+  border: none !important;
+}
+
+.ring text {
+  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 8.4px;
+  fill: var(--ink);
+}
+
+.ring circle {
+  fill: var(--g);
+}
+
+@keyframes spinr {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dgr {
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+.dgr circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.dgr .t {
+  stroke: var(--line);
+}
+
+.dgr .rg {
+  stroke: var(--g);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: stroke-dashoffset 1.6s 0.2s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.st.in .rg {
+  stroke-dashoffset: 0;
+}
+
+.dgr .orb {
+  transform-origin: 32px 32px;
+  animation: spinr 6s linear infinite;
+}
+
+.dgr .orb circle {
+  fill: var(--lime);
+  stroke: var(--dg);
+  stroke-width: 1.5;
+}
+
+@media (max-width: 700px) {
+  .stats2 .wrap {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+  }
+}
+
 /* Work Browser Mockup Moving Cursor */
 .work-cursor {
   animation: workCursor 5s ease-in-out infinite;
@@ -736,5 +1054,39 @@ html.lenis body {
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .st .hl {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .dg i.on,
+  .dg i {
+    background: var(--g) !important;
+    transform: scale(1.2) !important;
+    transition: none !important;
+  }
+
+  .yb i {
+    transform: scaleY(1) !important;
+    transition: none !important;
+  }
+
+  .ring {
+    animation: none !important;
+  }
+
+  .dgr .rg {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .dgr .orb {
+    animation: none !important;
+  }
+
+  .trk {
+    transform: none !important;
   }
 }

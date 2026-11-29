@@ -53,7 +53,7 @@ export function Hero({ cards }: HeroProps = {}) {
       <div className="wrap">
         {/* Left Column: Container-driven Typography & CTAs */}
         <div className="hero-left-col min-w-0">
-          <h1 className="hero-h1 text-brand-darkText">
+          <h1 className="hero-h1 font-display text-brand-darkText">
             <span className="ln block overflow-hidden pb-1 sm:pb-2">
               <span className="hero-ln-1 block whitespace-nowrap">We make brands</span>
             </span>
