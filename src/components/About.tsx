@@ -1,0 +1,63 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+
+const statementWords = [
+  "We", "don’t", "just", "create", "content.", "We", "create", "brand", "momentum."
+];
+
+function Word({ word, progress, index, total }: { word: string; progress: any; index: number; total: number }) {
+  // Stagger opacity transitions smoothly across scroll progress
+  const start = index / total;
+  const end = Math.min((index + 1) / total + 0.05, 1);
+  const opacity = useTransform(progress, [start, end], [0.16, 1]);
+
+  return (
+    <motion.span style={{ opacity }} className="inline-block mr-[0.28em] transition-opacity duration-150">
+      {word}
+    </motion.span>
+  );
+}
+
+export function About() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 85%", "center 45%"],
+  });
+
+  return (
+    <section id="about" className="py-24 sm:py-32" ref={containerRef}>
+      <div className="max-w-[1180px] mx-auto px-6">
+        <h2 className="font-display font-bold text-[38px] sm:text-[64px] lg:text-[84px] leading-[1.04] tracking-display text-brand-darkText max-w-[15ch]">
+          {statementWords.map((word, i) => (
+            <Word
+              key={i}
+              word={word}
+              progress={scrollYProgress}
+              index={i}
+              total={statementWords.length}
+            />
+          ))}
+        </h2>
+
+        <div className="mt-11 flex flex-col md:flex-row md:items-end justify-between gap-8 flex-wrap">
+          <p className="text-brand-mutedText text-lg sm:text-[19px] max-w-[44ch] leading-relaxed font-normal">
+            GrowX Media is a creative and digital marketing agency. We turn your
+            business into a brand people remember, trust and contact.
+          </p>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 bg-brand-deepForest text-white font-semibold text-base px-7 py-4 rounded-full transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(10,59,24,0.6)] focus-visible:outline-2 focus-visible:outline-brand-green group w-fit"
+          >
+            <span>Let’s build your next chapter</span>
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-[-12deg]" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
