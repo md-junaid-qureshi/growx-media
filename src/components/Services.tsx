@@ -173,9 +173,8 @@ export function Services() {
                 delay: (i % 4) * 0.08,
                 ease: [0.2, 0.9, 0.3, 1],
               }}
-              className={`relative overflow-hidden min-h-[230px] p-7 border flex flex-col justify-end group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_40px_-24px_rgba(10,59,24,0.5)] cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-green ${
-                tile.span2 ? "lg:col-span-2 rounded-[34px]" : "col-span-1 rounded-[20px]"
-              } ${tile.colorClass}`}
+              className={`relative overflow-hidden min-h-[230px] p-7 border flex flex-col justify-end group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_40px_-24px_rgba(10,59,24,0.5)] cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-green ${tile.span2 ? "lg:col-span-2 rounded-[34px]" : "col-span-1 rounded-[20px]"
+                } ${tile.colorClass}`}
             >
               {/* Animated Floating SVG Icon */}
               <div className="absolute right-5 top-5 opacity-90 transition-transform duration-500 ease-[cubic-bezier(0.2,0.9,0.3,1)] group-hover:rotate-[10deg] group-hover:scale-110 pointer-events-none">

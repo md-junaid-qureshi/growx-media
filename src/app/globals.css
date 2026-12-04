@@ -12,8 +12,6 @@
     --g: #168D1A;
     --dg: #0D4817;
     --lime: #B7EF5C;
-    --font-bricolage: "Bricolage Grotesque", "Figtree", system-ui, -apple-system, sans-serif;
-    --font-figtree: "Figtree", system-ui, -apple-system, sans-serif;
 
     --brand-green: #168D1A;
     --brand-green-hover: #117315;
@@ -28,6 +26,8 @@
     scroll-behavior: smooth;
     scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 104px);
     color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   #about,
@@ -40,12 +40,25 @@
   }
 
   body {
-    font-family: var(--font-figtree);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
     color: var(--ink);
     background-color: var(--bg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -175,12 +188,13 @@ html.lenis body {
 }
 
 .hero-h1 {
-  font-family: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: clamp(34px, 5.4vw, 100px);
-  font-size: clamp(32px, 11.4cqw, 104px);
-  font-weight: 800;
-  line-height: 0.94;
+  font-size: clamp(32px, 12.6cqw, 112px);
+  font-weight: 700;
+  line-height: 0.95;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .hero .ln {
@@ -197,6 +211,7 @@ html.lenis body {
 .hero p.lead {
   margin: clamp(18px, 3svh, 28px) 0 clamp(20px, 3.5svh, 34px);
   font-size: 19px;
+  line-height: 1.65;
   max-width: 44ch;
 }
 
@@ -516,8 +531,8 @@ html.lenis body {
 }
 
 .ac .gx {
-  font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  font-weight: 800;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
   font-size: 56px;
   line-height: 1;
   letter-spacing: -0.08em;
@@ -548,8 +563,8 @@ html.lenis body {
 }
 
 .bd span {
-  font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  font-weight: 800;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
   font-size: 28px;
   line-height: 1;
   letter-spacing: -0.05em;
@@ -582,6 +597,7 @@ html.lenis body {
   color: var(--ink, #111B12);
   border-radius: 14px;
   padding: 11px 16px;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 14px;
   font-weight: 600;
   box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.4);
@@ -689,8 +705,8 @@ html.lenis body {
   gap: 44px;
   width: max-content;
   will-change: transform;
-  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
-  font-weight: 800;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
   font-size: 40px;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -720,22 +736,28 @@ html.lenis body {
   .xb {
     height: 200px;
   }
+
   .bd2 {
     height: 62px;
   }
+
   .bd2.a {
     top: 32px;
   }
+
   .bd2.b {
     top: 78px;
   }
+
   .trk {
     font-size: 28px;
     gap: 30px;
   }
+
   .trk span {
     gap: 30px;
   }
+
   .trk span::after {
     width: 12px;
     height: 12px;
@@ -787,19 +809,20 @@ html.lenis body {
 .st b {
   display: block;
   margin-top: 16px;
-  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
-  font-weight: 800;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
   white-space: nowrap;
   color: var(--ink);
   font-size: clamp(40px, 6vw, 80px);
-  font-size: 30cqw;
+  font-size: 34cqw;
 }
 
 .st b.tx {
   font-size: clamp(28px, 4vw, 52px);
-  font-size: 17.5cqw;
+  font-size: 21cqw;
 }
 
 .st b em {
@@ -807,9 +830,11 @@ html.lenis body {
   color: var(--g);
 }
 
-.st > span {
+.st>span {
   display: block;
   margin-top: 12px;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 500;
   color: var(--mut);
   font-size: 15px;
 }
@@ -893,9 +918,10 @@ html.lenis body {
 }
 
 .ring text {
-  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: 8.4px;
+  letter-spacing: 0.08em;
   fill: var(--ink);
 }
 
@@ -1089,4 +1115,14 @@ html.lenis body {
   .trk {
     transform: none !important;
   }
+}
+
+/* Hide scrollbars cleanly for horizontal touch carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

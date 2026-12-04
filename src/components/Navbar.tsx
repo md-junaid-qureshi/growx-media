@@ -140,11 +140,10 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 w-full pt-3 px-3.5 pb-0 pointer-events-none">
         <div
-          className={`pointer-events-auto mx-auto h-[68px] flex items-center justify-between rounded-full border border-[rgba(13,31,18,0.12)] bg-white/80 backdrop-blur-[14px] backdrop-saturate-[1.4] pl-4 sm:pl-[26px] pr-2 transition-[max-width,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.9,0.3,1)] ${
-            scrolled
-              ? "max-w-[880px] shadow-[0_20px_40px_-18px_rgba(10,59,24,0.6)]"
-              : "max-w-[1120px] shadow-[0_10px_30px_-20px_rgba(10,59,24,0.5)]"
-          }`}
+          className={`pointer-events-auto mx-auto h-[68px] flex items-center justify-between rounded-full border border-[rgba(13,31,18,0.12)] bg-white/80 backdrop-blur-[14px] backdrop-saturate-[1.4] pl-4 sm:pl-[26px] pr-2 transition-[max-width,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.9,0.3,1)] ${scrolled
+            ? "max-w-[880px] shadow-[0_20px_40px_-18px_rgba(10,59,24,0.6)]"
+            : "max-w-[1120px] shadow-[0_10px_30px_-20px_rgba(10,59,24,0.5)]"
+            }`}
         >
           {/* Logo on Left */}
           <Link
@@ -180,11 +179,10 @@ export function Navbar() {
                   onMouseEnter={() => setHoveredId(link.id)}
                   onFocus={() => setHoveredId(link.id)}
                   onBlur={() => setHoveredId(null)}
-                  className={`relative z-10 py-[9px] px-[17px] rounded-full text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-brand-green ${
-                    isHighlighted
-                      ? "text-[#0D1F12] font-semibold"
-                      : "text-brand-darkText/80 hover:text-brand-darkText font-medium"
-                  }`}
+                  className={`relative z-10 py-[9px] px-[17px] rounded-full text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-brand-green ${isHighlighted
+                    ? "text-[#0D1F12] font-semibold"
+                    : "text-brand-darkText/80 hover:text-brand-darkText font-medium"
+                    }`}
                 >
                   {isHighlighted && (
                     <motion.span

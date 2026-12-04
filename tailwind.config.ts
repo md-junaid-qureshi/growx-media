@@ -28,13 +28,14 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-figtree)", "system-ui", "-apple-system", "sans-serif"],
-        display: ["var(--font-bricolage)", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "-apple-system", "sans-serif"],
+        body: ["var(--font-body)", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "-apple-system", "sans-serif"],
       },
       letterSpacing: {
-        tighter: "-0.04em",
-        tight: "-0.025em",
-        display: "-0.03em",
+        tighter: "-0.03em",
+        tight: "-0.015em",
+        display: "-0.025em",
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",

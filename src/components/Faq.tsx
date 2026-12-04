@@ -29,7 +29,7 @@ export function Faq() {
   return (
     <section id="faq" className="py-24 sm:py-28">
       <div className="max-w-[1180px] mx-auto px-6">
-        <h2 className="font-display font-bold text-[34px] sm:text-[54px] lg:text-[68px] leading-[1.04] tracking-display text-brand-darkText mb-12">
+        <h2 className="font-display font-bold text-[34px] sm:text-[54px] lg:text-[68px] leading-[1.02] tracking-[-0.025em] [text-wrap:balance] text-brand-darkText mb-12">
           Frequently asked questions.
         </h2>
 
@@ -40,14 +40,13 @@ export function Faq() {
               <div key={idx} className="py-5">
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full text-left py-2 flex items-center justify-between gap-4 font-display font-bold text-lg sm:text-2xl text-brand-darkText hover:text-brand-green transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-green rounded"
+                  className="w-full text-left py-2 flex items-center justify-between gap-4 font-display font-semibold text-lg sm:text-2xl text-brand-darkText hover:text-brand-green transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-green rounded"
                   aria-expanded={isOpen}
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-brand-mutedText shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-brand-green" : ""
-                    }`}
+                    className={`w-5 h-5 text-brand-mutedText shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180 text-brand-green" : ""
+                      }`}
                   />
                 </button>
 
@@ -58,9 +57,11 @@ export function Faq() {
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="pt-2 pb-4 text-brand-mutedText text-base sm:text-[17px] leading-relaxed max-w-[65ch]"
+                      className="pt-2 pb-4 max-w-[65ch]"
                     >
-                      {faq.a}
+                      <p className="font-sans font-normal text-brand-mutedText text-base sm:text-[17px] leading-[1.65] [text-wrap:pretty]">
+                        {faq.a}
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>

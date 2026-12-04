@@ -1,9 +1,23 @@
-/* eslint-disable @next/next/no-page-custom-font */
 import type { Metadata, Viewport } from "next";
+import { Familjen_Grotesk, Hanken_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { LenisProvider } from "@/components/LenisProvider";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+
+const displayFont = Familjen_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-display",
+});
+
+const bodyFont = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-body",
+});
 
 export const metadata: Metadata = {
   title: "GrowX Media – We make brands look better. Grow bigger.",
@@ -72,15 +86,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body className="font-sans bg-[#F7FAF4] text-brand-darkText antialiased selection:bg-brand-lime selection:text-brand-forest">
         {/* Google Analytics 4 (only if NEXT_PUBLIC_GA_ID is set) */}
         {gaId && (

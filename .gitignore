@@ -12,6 +12,9 @@ coverage/
 /design
 /legacy
 /scripts
+/raw-videos
+public/assets/videos
+public/assets/images/case_study
 
 # Logs
 *.log

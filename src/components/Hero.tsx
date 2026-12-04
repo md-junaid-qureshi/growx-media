@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { trackEvent } from "@/lib/track";
 
@@ -16,6 +16,10 @@ export interface HeroProps {
 export function Hero({ cards }: HeroProps = {}) {
   const heroRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [manualPlaying, setManualPlaying] = useState(false);
 
   useEffect(() => {
     const stg = stageRef.current;
@@ -48,6 +52,98 @@ export function Hero({ cards }: HeroProps = {}) {
     };
   }, []);
 
+  useEffect(() => {
+    if (cards?.reelImage) return;
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const saveData = Boolean(nav.connection?.saveData);
+    const shouldSkipAutoplay = prefersReduced || saveData;
+
+    if (shouldSkipAutoplay) {
+      setAutoplayBlocked(true);
+    }
+
+    let cancelled = false;
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    const startHeroVideo = () => {
+      if (cancelled || !heroVideoRef.current) return;
+      const v = heroVideoRef.current;
+      v.muted = true;
+      if (!v.getAttribute("src")) {
+        v.src = "/work/reel-healthcare.mp4";
+      }
+      if (!shouldSkipAutoplay && !document.hidden) {
+        const p = v.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {});
+        }
+      }
+    };
+
+    const scheduleStart = () => {
+      const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (typeof win.requestIdleCallback === "function") {
+        idleId = win.requestIdleCallback(startHeroVideo, { timeout: 1200 });
+      } else {
+        timeoutId = setTimeout(startHeroVideo, 100);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      scheduleStart();
+    } else {
+      window.addEventListener("load", scheduleStart, { once: true });
+    }
+
+    const handleVisibility = () => {
+      if (!heroVideoRef.current) return;
+      if (document.hidden) {
+        heroVideoRef.current.pause();
+      } else if (!shouldSkipAutoplay && heroVideoRef.current.getAttribute("src")) {
+        heroVideoRef.current.muted = true;
+        heroVideoRef.current.play().catch(() => {});
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", scheduleStart);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      const win = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (idleId !== undefined && typeof win.cancelIdleCallback === "function") {
+        win.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        clearTimeout(timeoutId);
+      }
+    };
+  }, [cards?.reelImage]);
+
+  const handleManualPlay = () => {
+    const v = heroVideoRef.current;
+    if (!v) return;
+    v.muted = true;
+    if (!v.getAttribute("src")) {
+      v.src = "/work/reel-healthcare.mp4";
+    }
+    const p = v.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => setManualPlaying(true)).catch(() => {});
+    } else {
+      setManualPlaying(true);
+    }
+  };
+
   return (
     <section ref={heroRef} id="top" className="hero overflow-hidden">
       <div className="wrap">
@@ -69,7 +165,7 @@ export function Hero({ cards }: HeroProps = {}) {
             </span>
           </h1>
 
-          <p className="hero-lead-in lead text-brand-mutedText font-normal">
+          <p className="hero-lead-in lead font-sans text-brand-mutedText font-normal leading-[1.65] [text-wrap:pretty]">
             Websites, videos and ad campaigns that work together, so people
             notice your brand and then message you.
           </p>
@@ -80,7 +176,7 @@ export function Hero({ cards }: HeroProps = {}) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("whatsapp_click", { location: "hero" })}
-              className="btn inline-flex items-center gap-2.5 bg-brand-deepForest text-white font-semibold text-base px-[26px] py-4 rounded-full transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(10,59,24,0.6)] focus-visible:outline-2 focus-visible:outline-brand-green group"
+              className="btn inline-flex items-center gap-2.5 bg-brand-deepForest text-white font-display font-semibold text-base px-[26px] py-4 rounded-full transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(10,59,24,0.6)] focus-visible:outline-2 focus-visible:outline-brand-green group"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -94,13 +190,13 @@ export function Hero({ cards }: HeroProps = {}) {
 
             <a
               href="#work"
-              className="t font-semibold text-base text-brand-darkText hover:text-brand-green border-b-2 border-brand-green transition-colors pb-0.5 focus-visible:outline-2 focus-visible:outline-brand-green"
+              className="t font-display font-semibold text-base text-brand-darkText hover:text-brand-green border-b-2 border-brand-green transition-colors pb-0.5 focus-visible:outline-2 focus-visible:outline-brand-green"
             >
               See our work
             </a>
           </div>
 
-          <p className="hero-proof-in proof mt-[26px] flex items-center gap-3 text-sm text-brand-mutedText">
+          <p className="hero-proof-in proof mt-[26px] flex items-center gap-3 font-sans font-medium text-sm text-brand-mutedText leading-[1.65]">
             <span className="w-7 h-[2px] bg-brand-green flex-shrink-0" />
             <span>Working with 40+ brands across India</span>
           </p>
@@ -143,28 +239,16 @@ export function Hero({ cards }: HeroProps = {}) {
                 className="in bc"
                 style={{ ["--dl" as string]: "0.5s" }}
               >
-                {cards?.websiteImage ? (
-                  <div className="relative w-full aspect-[4/3] overflow-hidden rounded-[10px]">
-                    <Image
-                      src={cards.websiteImage}
-                      alt="Website build preview"
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                ) : (
-                  <>
-                    {/* TODO: pass real client artwork when available */}
-                    <span className="a"></span>
-                    <span className="b"></span>
-                    <span className="g">
-                      <i></i>
-                      <i></i>
-                      <i></i>
-                    </span>
-                    <span className="cur"></span>
-                  </>
-                )}
+                <div className="relative w-full aspect-[4/3] overflow-hidden rounded-[10px] mt-2.5">
+                  <Image
+                    src={cards?.websiteImage || "/work/web-careassist.webp"}
+                    alt="Healthcare website build preview"
+                    fill
+                    sizes="(max-width: 900px) 56vw, 300px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <span className="cur"></span>
               </div>
             </div>
 
@@ -193,11 +277,33 @@ export function Hero({ cards }: HeroProps = {}) {
                     />
                   </div>
                 ) : (
-                  <>
-                    {/* TODO: pass real client artwork when available */}
-                    <b></b>
-                    <i></i>
-                  </>
+                  <div className="relative w-full h-full overflow-hidden">
+                    <video
+                      ref={heroVideoRef}
+                      poster="/work/reel-healthcare.webp"
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      className="w-full h-full object-cover block"
+                    />
+                    {autoplayBlocked && !manualPlaying && (
+                      <button
+                        type="button"
+                        onClick={handleManualPlay}
+                        aria-label="Play hero reel"
+                        className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-brand-lime text-brand-forest flex items-center justify-center shadow-lg transition-transform hover:scale-105 cursor-pointer"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className="w-4 h-4 ml-0.5"
+                        >
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
             </div>
@@ -217,23 +323,15 @@ export function Hero({ cards }: HeroProps = {}) {
                 className="in ac"
                 style={{ ["--dl" as string]: "1.1s" }}
               >
-                {cards?.adImage ? (
-                  <div className="relative w-full h-full overflow-hidden rounded-[14px]">
-                    <Image
-                      src={cards.adImage}
-                      alt="Ad creative preview"
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                ) : (
-                  <>
-                    {/* TODO: pass real client artwork when available */}
-                    <small>Sponsored</small>
-                    <div className="gx">G</div>
-                    <em>Learn more</em>
-                  </>
-                )}
+                <div className="relative w-full h-full overflow-hidden rounded-[12px]">
+                  <Image
+                    src={cards?.adImage || "/graphics/IMG-20250625-WA0017.jpg"}
+                    alt="Automotive brand graphic design preview"
+                    fill
+                    sizes="(max-width: 900px) 34vw, 200px"
+                    className="object-cover object-[center_36%]"
+                  />
+                </div>
               </div>
             </div>
 

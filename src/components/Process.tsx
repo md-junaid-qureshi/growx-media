@@ -43,10 +43,10 @@ function StepItem({
       {/* Circle Marker */}
       <div className="absolute left-0 top-1 w-[22px] h-[22px] rounded-full bg-[#F7FAF4] border-[3px] border-brand-green shadow-[0_0_0_7px_rgba(22,141,26,0.18)]" />
 
-      <h3 className="font-display font-bold text-2xl sm:text-[26px] text-brand-darkText mb-2">
+      <h3 className="font-display font-bold text-2xl sm:text-[26px] leading-[1.15] tracking-[-0.015em] [text-wrap:balance] text-brand-darkText mb-2">
         {step.title}
       </h3>
-      <p className="text-brand-mutedText text-[15.5px] leading-relaxed">
+      <p className="font-sans font-normal text-brand-mutedText text-[15.5px] leading-[1.65] [text-wrap:pretty]">
         {step.desc}
       </p>
     </motion.div>
@@ -65,7 +65,7 @@ export function Process() {
   return (
     <section id="process" ref={sectionRef} className="py-24 sm:py-32">
       <div className="max-w-[1180px] mx-auto px-6">
-        <h2 className="font-display font-bold text-[34px] sm:text-[54px] lg:text-[68px] leading-[1.04] tracking-display text-brand-darkText">
+        <h2 className="font-display font-bold text-[34px] sm:text-[54px] lg:text-[68px] leading-[1.02] tracking-[-0.025em] [text-wrap:balance] text-brand-darkText">
           From first chat<br />
           to real progress.
         </h2>
