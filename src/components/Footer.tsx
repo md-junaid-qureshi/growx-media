@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { siteConfig, isValidProfileUrl } from "@/lib/site";
+import { SITE_DOMAIN, SITE_URL, siteConfig, isValidProfileUrl } from "@/lib/site";
 import { trackEvent } from "@/lib/track";
 import {
   InstagramIcon,
@@ -314,7 +314,16 @@ export function Footer() {
             </a>
 
             <div className="mt-5 space-y-1 font-sans font-normal text-[14px] leading-[1.65] text-white/65">
-              <p>{siteConfig.domain}</p>
+              <p>
+                <a
+                  href={SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors duration-200"
+                >
+                  {SITE_DOMAIN}
+                </a>
+              </p>
               <p>Working across Pan India</p>
             </div>
 

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { trackEvent } from "@/lib/track";
+import { SITE_DOMAIN, SITE_URL } from "@/lib/site";
 
 const serviceOptions = [
   "Website Development",
@@ -97,7 +98,7 @@ export function Contact() {
 
               {/* Tap Link 2: Website */}
               <a
-                href="https://growxmedia.site"
+                href={SITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block font-display font-bold text-2xl sm:text-[34px] lg:text-[38px] leading-tight tracking-tight text-brand-darkText border-b-2 border-brand-border py-4 transition-all duration-200 hover:text-brand-green hover:border-brand-green hover:pl-2"
@@ -105,7 +106,7 @@ export function Contact() {
                 <small className="block font-sans font-medium text-sm text-brand-mutedText tracking-normal mb-1">
                   Website
                 </small>
-                growxmedia.site
+                {SITE_DOMAIN}
               </a>
 
               {/* Tap Link 3: Working across */}

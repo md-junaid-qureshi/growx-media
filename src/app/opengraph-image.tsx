@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_DOMAIN } from "@/lib/site";
 
 export const size = {
   width: 1200,
@@ -98,7 +99,7 @@ export default async function Image() {
           }}
         >
           <div style={{ display: "flex" }}>
-            <span>growxmedia.site · Founded by Nitin Tailor</span>
+            <span>{SITE_DOMAIN} · Founded by Nitin Tailor</span>
           </div>
           <div style={{ display: "flex", color: "#B7EF5C", fontWeight: 600 }}>
             <span>Pan India</span>

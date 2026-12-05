@@ -1,6 +1,6 @@
 # GrowX Media Website
 
-Official website for **GrowX Media** ([growxmedia.site](https://growxmedia.site)), a creative and digital marketing agency founded by Nitin Tailor, serving brands Pan India.
+Official website for **GrowX Media** ([growxmedia.digital](https://growxmedia.digital)), a creative and digital marketing agency founded by Nitin Tailor, serving brands Pan India.
 
 ---
 

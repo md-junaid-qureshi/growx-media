@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { LenisProvider } from "@/components/LenisProvider";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { IS_PRODUCTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const displayFont = Familjen_Grotesk({
   subsets: ["latin"],
@@ -20,7 +21,11 @@ const bodyFont = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "GrowX Media – We make brands look better. Grow bigger.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "GrowX Media – We make brands look better. Grow bigger.",
+    template: "%s | GrowX Media",
+  },
   description:
     "Websites, videos and ad campaigns that work together, so people notice your brand and then message you. Creative and digital marketing agency serving brands Pan India.",
   keywords: [
@@ -38,35 +43,29 @@ export const metadata: Metadata = {
     "SEO",
     "Lead Generation",
   ],
-  authors: [{ name: "GrowX Media" }, { name: "Nitin Tailor" }],
-  creator: "GrowX Media",
-  metadataBase: new URL("https://growxmedia.site"),
+  authors: [{ name: SITE_NAME }, { name: "Nitin Tailor" }],
+  creator: SITE_NAME,
   alternates: {
-    canonical: "/",
+    canonical: "./",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://growxmedia.site",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
     title: "GrowX Media – We make brands look better. Grow bigger.",
     description:
       "Websites, videos and ad campaigns that work together, so people notice your brand and then message you.",
-    siteName: "GrowX Media",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "GrowX Media – Creative & Digital Marketing Agency",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "GrowX Media – We make brands look better. Grow bigger.",
     description:
       "Websites, videos and ad campaigns that work together, so people notice your brand and then message you.",
-    images: ["/opengraph-image"],
+  },
+  robots: {
+    index: IS_PRODUCTION,
+    follow: IS_PRODUCTION,
   },
 };
 

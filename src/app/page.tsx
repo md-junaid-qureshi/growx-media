@@ -11,104 +11,60 @@ import { Faq } from "@/components/Faq";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "GrowX Media",
-    "image": "https://growxmedia.site/assets/growxmedia-logo.png",
-    "founder": {
-      "@type": "Person",
-      "name": "Nitin Tailor",
-    },
-    "url": "https://growxmedia.site",
-    "telephone": "+916376399485",
-    "priceRange": "₹₹",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "IN",
-    },
-    "areaServed": "India",
-    "description":
-      "GrowX Media is a creative and digital marketing agency founded by Nitin Tailor, offering website development, branding, video editing, videography shoots, social media management, digital ads, SEO, and lead generation Pan India.",
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Creative & Digital Marketing Services",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Website Development",
-            "description": "Fast, high-converting websites and digital flagships built for modern businesses.",
-          },
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": `${SITE_URL}/#organization`,
+        "name": SITE_NAME,
+        "url": `${SITE_URL}/`,
+        "logo": `${SITE_URL}/assets/growxmedia-logo.png`,
+        "image": `${SITE_URL}/assets/growxmedia-logo.png`,
+        "telephone": "+916376399485",
+        "founder": {
+          "@type": "Person",
+          "name": "Nitin Tailor",
         },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Graphic Design & Branding",
-            "description": "Visual identities, logos, and design systems crafted for brand recall.",
-          },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India",
         },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Video Editing",
-            "description": "Engaging reels, shorts, and corporate promo edits that retain attention.",
-          },
+        "serviceType": [
+          "Website Development",
+          "Graphic Design & Branding",
+          "Video Editing",
+          "Videography & Photography",
+          "Social Media Management",
+          "Meta & Google Ads",
+          "SEO",
+          "Lead Generation",
+        ],
+        "description":
+          "GrowX Media is a creative and digital marketing agency founded by Nitin Tailor, offering website development, branding, video editing, videography shoots, social media management, digital ads, SEO, and lead generation Pan India.",
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        "url": `${SITE_URL}/`,
+        "name": SITE_NAME,
+        "publisher": {
+          "@id": `${SITE_URL}/#organization`,
         },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Videography & Photography",
-            "description": "On-location commercial shoots, product visuals, and brand storytelling films.",
-          },
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Social Media Management",
-            "description": "Strategic, consistent, and on-brand social presence across platforms.",
-          },
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Digital Marketing & Performance Ads",
-            "description": "Targeted Meta and Google ad campaigns optimized for profitable ROI and inbound inquiries.",
-          },
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "SEO & Online Presence",
-            "description": "Technical, on-page, and local search engine optimization to capture inbound search demand.",
-          },
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Lead Generation & Funnels",
-            "description": "High-converting landing pages and direct enquiry acquisition funnels.",
-          },
-        },
-      ],
-    },
+      },
+    ],
   };
+
+  const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
       <div className="flex min-h-screen flex-col bg-brand-lightBg text-brand-darkText">
         <Navbar />

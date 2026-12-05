@@ -1,7 +1,12 @@
+export const SITE_URL = "https://growxmedia.digital";
+export const SITE_NAME = "GrowX Media";
+export const SITE_DOMAIN = "growxmedia.digital";
+export const IS_PRODUCTION = process.env.VERCEL_ENV === "production";
+
 export const siteConfig = {
-  name: "GrowX Media",
-  domain: "growxmedia.site",
-  url: "https://growxmedia.site",
+  name: SITE_NAME,
+  domain: SITE_DOMAIN,
+  url: SITE_URL,
   phone: "+91 63763 99485",
   phoneRaw: "916376399485",
   whatsappUrl: "https://wa.me/916376399485",
