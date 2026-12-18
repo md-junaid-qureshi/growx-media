@@ -4,7 +4,8 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { SITE_DOMAIN, SITE_URL, siteConfig, isValidProfileUrl } from "@/lib/site";
+import { ShieldCheck } from "lucide-react";
+import { MSME_BADGE_TEXT, SITE_DOMAIN, SITE_URL, siteConfig, isValidProfileUrl } from "@/lib/site";
 import { trackEvent } from "@/lib/track";
 import {
   InstagramIcon,
@@ -34,8 +35,9 @@ const exploreLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-const whatsappHref =
-  "https://wa.me/916376399485?text=Hi%20GrowX%20Media%2C%20I%27d%20like%20to%20talk%20about%20a%20project.";
+const whatsappHref = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(
+  siteConfig.defaultWhatsappMessage
+)}`;
 
 export function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -106,6 +108,8 @@ export function Footer() {
       {/* Subtle Decorative X SVG Mark in bottom-right */}
       <svg
         aria-hidden="true"
+        width={380}
+        height={380}
         viewBox="0 0 400 400"
         fill="none"
         className="pointer-events-none select-none absolute -right-14 -bottom-16 w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] opacity-[0.06]"
@@ -199,6 +203,11 @@ export function Footer() {
               <br />
               <span className="text-brand-lime">Possibilities without limits.</span>
             </p>
+
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12.5px] font-sans font-medium text-white/90 [font-variant-numeric:tabular-nums_lining-nums]">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-brand-lime" aria-hidden="true" />
+              <span>{MSME_BADGE_TEXT}</span>
+            </div>
 
             <p className="mt-4 font-sans font-normal text-[14px] leading-[1.65] text-white/65 max-w-[34ch] [text-wrap:pretty]">
               A creative and digital marketing agency founded by Nitin Tailor, partnering
@@ -304,9 +313,11 @@ export function Footer() {
             >
               <svg
                 viewBox="0 0 24 24"
+                width={16}
+                height={16}
                 fill="currentColor"
                 aria-hidden="true"
-                className="w-4 h-4 flex-shrink-0"
+                className="w-4 h-4 shrink-0"
               >
                 <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4 0 .1 0 .7-.2 1.2Z" />
               </svg>
@@ -363,13 +374,15 @@ export function Footer() {
           >
             <svg
               viewBox="0 0 24 24"
+              width={16}
+              height={16}
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="w-4 h-4"
+              className="w-4 h-4 shrink-0"
             >
               <path d="M12 19V5" />
               <path d="m5 12 7-7 7 7" />

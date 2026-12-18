@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { ShieldCheck } from "lucide-react";
+import { MSME_BADGE_TEXT } from "@/lib/site";
 
 interface StatItemProps {
   end?: number;
@@ -44,6 +46,9 @@ function StatItem({
       return;
     }
 
+    let rafId: number | null = null;
+    const dotTimeouts: ReturnType<typeof setTimeout>[] = [];
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -52,11 +57,10 @@ function StatItem({
           observer.unobserve(entry.target);
           setIsInView(true);
 
-          // Animate counter
           if (end !== undefined) {
             setDisplayValue(0);
             const startTime = performance.now();
-            const duration = 1400;
+            const duration = 1200;
 
             const animate = (time: number) => {
               const progress = Math.min((time - startTime) / duration, 1);
@@ -65,22 +69,23 @@ function StatItem({
               setDisplayValue(current);
 
               if (progress < 1) {
-                requestAnimationFrame(animate);
+                rafId = requestAnimationFrame(animate);
               } else {
+                rafId = null;
                 setDisplayValue(end);
               }
             };
 
-            requestAnimationFrame(animate);
+            rafId = requestAnimationFrame(animate);
           }
 
-          // Light up dots one by one (35ms each)
           if (graphic === "dots" && dotsContainerRef.current) {
             const dots = dotsContainerRef.current.children;
             for (let i = 0; i < dots.length; i++) {
-              setTimeout(() => {
+              const tid = setTimeout(() => {
                 dots[i]?.classList.add("on");
               }, i * 35);
+              dotTimeouts.push(tid);
             }
           }
         });
@@ -92,6 +97,10 @@ function StatItem({
 
     return () => {
       observer.disconnect();
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+      dotTimeouts.forEach((tid) => clearTimeout(tid));
     };
   }, [end, graphic, shouldReduceMotion]);
 
@@ -118,7 +127,7 @@ function StatItem({
         )}
 
         {graphic === "ring" && (
-          <svg className="ring ring-0 shadow-none outline-none" viewBox="0 0 100 100">
+          <svg className="ring ring-0 shadow-none outline-none" width={64} height={64} viewBox="0 0 100 100">
             <defs>
               <path
                 id="cp"
@@ -135,7 +144,7 @@ function StatItem({
         )}
 
         {graphic === "orbit" && (
-          <svg className="dgr" viewBox="0 0 64 64">
+          <svg className="dgr" width={64} height={64} viewBox="0 0 64 64">
             <circle className="t" cx="32" cy="32" r="28" />
             <circle className="rg" cx="32" cy="32" r="28" pathLength={1} />
             <g className="orb">
@@ -190,6 +199,13 @@ export function TrustStrip() {
           label="creative and digital support"
           graphic="orbit"
         />
+      </div>
+
+      <div className="max-w-[1180px] mx-auto px-6 mt-10 flex justify-center sm:justify-start">
+        <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-white px-4 py-2 text-[13px] sm:text-sm font-sans font-medium text-brand-darkText shadow-[0_6px_18px_-12px_rgba(10,59,24,0.25)] [font-variant-numeric:tabular-nums_lining-nums]">
+          <ShieldCheck className="w-4 h-4 shrink-0 text-brand-green" aria-hidden="true" />
+          <span>{MSME_BADGE_TEXT}</span>
+        </div>
       </div>
     </section>
   );

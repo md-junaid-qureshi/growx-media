@@ -3,14 +3,19 @@ export const SITE_NAME = "GrowX Media";
 export const SITE_DOMAIN = "growxmedia.digital";
 export const IS_PRODUCTION = process.env.VERCEL_ENV === "production";
 
+export const MSME_BADGE_TEXT = "MSME Registered • UDYAM-RJ-21-0106401";
+
 export const siteConfig = {
   name: SITE_NAME,
   domain: SITE_DOMAIN,
   url: SITE_URL,
-  phone: "+91 63763 99485",
-  phoneRaw: "916376399485",
-  whatsappUrl: "https://wa.me/916376399485",
+  phone: "+91 96940 63172",
+  phoneRaw: "919694063172",
+  telHref: "tel:+919694063172",
+  whatsappUrl: "https://wa.me/919694063172",
+  defaultWhatsappMessage: "Hi GrowX Media, I'd like to talk about a project.",
   founder: "Nitin Tailor",
+  udyamNumber: "UDYAM-RJ-21-0106401",
   socials: {
     // Only real profile URLs should be added here. If null, empty, or generic domain, do not render icons.
     instagram: "",

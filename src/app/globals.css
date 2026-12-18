@@ -34,6 +34,7 @@
   #services,
   #work,
   #process,
+  #courses,
   #faq,
   #contact {
     scroll-margin-top: 104px;
@@ -284,7 +285,7 @@ html.lenis body {
   background: var(--dg, #0D4817);
   border-radius: 48px 48px 150px 48px;
   overflow: hidden;
-  box-shadow: 0 40px 80px -40px rgba(10, 59, 24, 0.7);
+  box-shadow: 0 24px 48px -28px rgba(10, 59, 24, 0.45);
   opacity: 0;
   animation: heroFade 0.6s 0.1s forwards;
 }
@@ -319,38 +320,14 @@ html.lenis body {
   animation: heroFade 0.3s 2.8s forwards;
 }
 
-.pulse,
-.stage-pulse-ring {
-  fill: none;
-  stroke: var(--lime, #B7EF5C);
-  stroke-width: 2;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: stagePulse 2s 2.9s infinite;
-}
-
-@keyframes stagePulse {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.5);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(2.6);
-  }
-}
-
 .ob {
   position: absolute;
-  transform: translate3d(calc(var(--mx, 0) * var(--d, 0) * 1px), calc(var(--my, 0) * var(--d, 0) * 1px), 0) rotate(var(--r, 0deg));
-  transition: transform 0.3s ease-out;
+  transform: rotate(var(--r, 0deg));
 }
 
 .ob .in {
   opacity: 0;
-  animation: pop 0.8s cubic-bezier(0.2, 1.2, 0.4, 1) var(--dl, 0s) both, flt 6s ease-in-out calc(var(--dl, 0s) + 0.8s) infinite alternate;
+  animation: pop 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) var(--dl, 0s) both;
 }
 
 @keyframes pop {
@@ -365,163 +342,38 @@ html.lenis body {
   }
 }
 
-@keyframes flt {
-  to {
-    transform: translateY(-9px);
-  }
-}
-
-/* 1. Browser Card */
+/* 1. Browser Card (borderless floating preview) */
 .bc {
   position: relative;
-  background: #ffffff;
+  aspect-ratio: 4 / 3;
+  background: #0d1f12;
   color: #0d1f12;
-  border-radius: 16px;
-  padding: 10px;
-  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.5);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.38);
 }
 
-.bc::before {
-  content: "";
-  display: block;
-  height: 7px;
-  width: 40px;
-  background: radial-gradient(circle, #ddd 2.5px, transparent 3px) 0 0/13px 7px;
-}
-
-.bc .a {
-  display: block;
-  height: 22px;
-  width: 72%;
-  background: #0d1f12;
-  border-radius: 5px;
-  margin-top: 14px;
-}
-
-.bc .b {
-  display: block;
-  height: 22px;
-  width: 44%;
-  background: var(--lime, #B7EF5C);
-  border-radius: 5px;
-  margin-top: 6px;
-}
-
-.bc .g {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.bc .g i {
-  height: 50px;
-  border-radius: 8px;
-  background: #dcebd0;
-}
-
-.bc .g i:nth-child(2) {
-  background: var(--g, #168D1A);
-}
-
-.bc .cur {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  background: #0d1f12;
-  clip-path: polygon(0 0, 100% 60%, 55% 62%, 40% 100%);
-  left: 30%;
-  top: 62%;
-  animation: cur2 5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes cur2 {
-
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-
-  40% {
-    transform: translate(70px, -28px);
-  }
-
-  70% {
-    transform: translate(30px, 22px);
-  }
-}
-
-/* 2. Reel Card */
+/* 2. Reel Card (borderless 9:16 video card) */
 .pc {
   position: relative;
-  aspect-ratio: 9 / 17;
-  background: linear-gradient(160deg, #1b8a34, #0d1f12 70%);
-  border: 3px solid #1b3a22;
-  border-radius: 24px;
+  aspect-ratio: 9 / 16;
+  background: #0d1f12;
+  border-radius: 22px;
   display: grid;
   place-items: center;
-  box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.42);
   overflow: hidden;
 }
 
-.pc b {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--lime, #B7EF5C);
-  display: grid;
-  place-items: center;
-}
-
-.pc b::after {
-  content: "";
-  border-left: 13px solid #0d1f12;
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-  margin-left: 3px;
-}
-
-.pc i {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 14px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.25);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.pc i::after {
-  content: "";
-  display: block;
-  height: 100%;
-  background: var(--lime, #B7EF5C);
-  animation: pg 4s linear infinite;
-}
-
-@keyframes pg {
-  from {
-    width: 0%;
-  }
-
-  to {
-    width: 100%;
-  }
-}
-
-/* 3. Meta Ad Card */
+/* 3. Meta Ad Card (borderless floating creative) */
 .ac {
-  aspect-ratio: 1;
-  background: var(--lime, #B7EF5C);
+  aspect-ratio: 4 / 5;
+  background: #0d1f12;
   border-radius: 18px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  padding: 0;
+  overflow: hidden;
   color: #0d1f12;
-  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.38);
 }
 
 .ac small {
@@ -550,16 +402,16 @@ html.lenis body {
   border-radius: 99px;
 }
 
-/* 4. Brand Card */
+/* 4. Brand / Poster Card (borderless floating creative) */
 .bd {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  background: #ffffff;
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: #0d1f12;
   color: #0d1f12;
-  border-radius: 16px;
-  padding: 12px 14px;
-  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.5);
+  border-radius: 18px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.38);
 }
 
 .bd span {
@@ -600,10 +452,10 @@ html.lenis body {
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.25);
   opacity: 0;
   transform: translateY(16px) scale(0.9);
-  animation: chipIn 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+  animation: chipIn 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
 }
 
 .chip i {
@@ -611,26 +463,26 @@ html.lenis body {
   height: 9px;
   border-radius: 50%;
   background: #25d366;
-  box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.25);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.22);
   flex-shrink: 0;
 }
 
 .chip.c1 {
   left: 2%;
   top: 3%;
-  animation-delay: 2.2s;
+  animation-delay: 0.9s;
 }
 
 .chip.c2 {
   right: 2%;
   top: 5%;
-  animation-delay: 3.2s;
+  animation-delay: 1.2s;
 }
 
 .chip.c3 {
   left: 6%;
   bottom: 41%;
-  animation-delay: 4.2s;
+  animation-delay: 1.5s;
 }
 
 @keyframes chipIn {
@@ -702,9 +554,10 @@ html.lenis body {
 
 .trk {
   display: flex;
+  justify-content: center;
   gap: 44px;
   width: max-content;
-  will-change: transform;
+  min-width: 100%;
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: 40px;
@@ -909,7 +762,6 @@ html.lenis body {
 .ring {
   width: 64px;
   height: 64px;
-  animation: spinr 18s linear infinite;
   box-shadow: none !important;
   --tw-ring-shadow: 0 0 #0000 !important;
   --tw-ring-offset-shadow: 0 0 #0000 !important;
@@ -967,7 +819,6 @@ html.lenis body {
 
 .dgr .orb {
   transform-origin: 32px 32px;
-  animation: spinr 6s linear infinite;
 }
 
 .dgr .orb circle {
@@ -983,54 +834,7 @@ html.lenis body {
   }
 }
 
-/* Work Browser Mockup Moving Cursor */
-.work-cursor {
-  animation: workCursor 5s ease-in-out infinite;
-}
-
-@keyframes workCursor {
-
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-
-  35% {
-    transform: translate(160px, -50px);
-  }
-
-  70% {
-    transform: translate(80px, 60px);
-  }
-}
-
-/* Phone reel looping progress bar */
-.reel-progress {
-  animation: reelProgress 4s linear infinite;
-}
-
-@keyframes reelProgress {
-  from {
-    width: 0%;
-  }
-
-  to {
-    width: 100%;
-  }
-}
-
-/* Brand identity "G" gentle sway */
-.sway-g {
-  animation: swayG 6s ease-in-out infinite;
-}
-
-@keyframes swayG {
-  50% {
-    transform: rotate(-6deg) scale(1.06);
-  }
-}
-
-/* Floating WhatsApp Pulsing Dot */
+/* Floating WhatsApp Dot (static, zero repaint loop) */
 .wa-pulse-dot {
   position: relative;
 }
@@ -1042,17 +846,6 @@ html.lenis body {
   height: 9px;
   border-radius: 50%;
   background: #ffffff;
-  animation: waPulseRing 1.8s infinite;
-}
-
-@keyframes waPulseRing {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-  }
-
-  100% {
-    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -22,7 +22,7 @@ const tiles: ServiceTile[] = [
     span2: true,
     colorClass: "bg-brand-deepForest text-white border-transparent",
     svg: (
-      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] fill-none stroke-current stroke-[1.6]">
+      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] shrink-0 fill-none stroke-current stroke-[1.6]" width={92} height={92}>
         <rect x="8" y="18" width="84" height="64" rx="8" />
         <path d="M8 34h84M20 26h.1M30 26h.1M22 48h30M22 58h20" />
         <rect x="60" y="46" width="24" height="26" rx="4" />
@@ -37,7 +37,7 @@ const tiles: ServiceTile[] = [
     span2: false,
     colorClass: "bg-brand-lime text-brand-darkText border-transparent",
     svg: (
-      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] fill-none stroke-current stroke-[1.6]">
+      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] shrink-0 fill-none stroke-current stroke-[1.6]" width={92} height={92}>
         <circle cx="38" cy="42" r="26" />
         <circle cx="62" cy="42" r="26" />
         <circle cx="50" cy="64" r="26" />
@@ -52,7 +52,7 @@ const tiles: ServiceTile[] = [
     span2: false,
     colorClass: "bg-white text-brand-darkText border-brand-border",
     svg: (
-      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] fill-none stroke-current stroke-[1.6]">
+      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] shrink-0 fill-none stroke-current stroke-[1.6]" width={92} height={92}>
         <circle cx="50" cy="50" r="38" />
         <path d="M42 33l26 17-26 17z" />
       </svg>
@@ -66,7 +66,7 @@ const tiles: ServiceTile[] = [
     span2: false,
     colorClass: "bg-brand-green text-white border-transparent",
     svg: (
-      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] fill-none stroke-current stroke-[1.6]">
+      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] shrink-0 fill-none stroke-current stroke-[1.6]" width={92} height={92}>
         <circle cx="50" cy="50" r="38" />
         <circle cx="50" cy="50" r="24" />
         <circle cx="50" cy="50" r="9" />
@@ -81,7 +81,7 @@ const tiles: ServiceTile[] = [
     span2: false,
     colorClass: "bg-white text-brand-darkText border-brand-border",
     svg: (
-      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] fill-none stroke-current stroke-[1.6]">
+      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] shrink-0 fill-none stroke-current stroke-[1.6]" width={92} height={92}>
         <rect x="10" y="10" width="38" height="38" rx="8" />
         <rect x="52" y="10" width="38" height="38" rx="8" />
         <rect x="10" y="52" width="38" height="38" rx="8" />
@@ -97,7 +97,7 @@ const tiles: ServiceTile[] = [
     span2: true,
     colorClass: "bg-brand-lime text-brand-darkText border-transparent",
     svg: (
-      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] fill-none stroke-current">
+      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] shrink-0 fill-none stroke-current" width={92} height={92}>
         <path d="M12 86V60M36 86V44M60 86V30M84 86V12" strokeWidth="9" strokeLinecap="round" />
       </svg>
     ),
@@ -110,7 +110,7 @@ const tiles: ServiceTile[] = [
     span2: true,
     colorClass: "bg-brand-deepForest text-white border-transparent",
     svg: (
-      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] fill-none stroke-current">
+      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] shrink-0 fill-none stroke-current" width={92} height={92}>
         <circle cx="42" cy="42" r="28" strokeWidth="1.6" />
         <path d="M63 63l26 26" strokeWidth="5" strokeLinecap="round" />
       </svg>
@@ -124,7 +124,7 @@ const tiles: ServiceTile[] = [
     span2: true,
     colorClass: "bg-white text-brand-darkText border-brand-border",
     svg: (
-      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] fill-none stroke-current stroke-[1.6]">
+      <svg viewBox="0 0 100 100" className="w-[92px] h-[92px] shrink-0 fill-none stroke-current stroke-[1.6]" width={92} height={92}>
         <path d="M8 14h84L58 54v30l-16 -8V54z" />
       </svg>
     ),

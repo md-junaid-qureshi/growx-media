@@ -48,6 +48,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "./",
   },
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -56,12 +61,21 @@ export const metadata: Metadata = {
     title: "GrowX Media – We make brands look better. Grow bigger.",
     description:
       "Websites, videos and ad campaigns that work together, so people notice your brand and then message you.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "GrowX Media – We make brands look better. Grow bigger.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "GrowX Media – We make brands look better. Grow bigger.",
     description:
       "Websites, videos and ad campaigns that work together, so people notice your brand and then message you.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: IS_PRODUCTION,

@@ -2,10 +2,7 @@
 const isProduction = process.env.VERCEL_ENV === "production";
 
 const nextConfig = {
-  trailingSlash: true,
-  skipTrailingSlashRedirect: true,
   reactStrictMode: true,
-  transpilePackages: ["framer-motion"],
   images: {
     unoptimized: true,
   },

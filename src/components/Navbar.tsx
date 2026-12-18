@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Menu, X } from "lucide-react";
 import { trackEvent } from "@/lib/track";
+import { siteConfig } from "@/lib/site";
 
 const navLinks = [
   { name: "About", href: "#about", id: "about" },
@@ -15,9 +16,9 @@ const navLinks = [
   { name: "FAQ", href: "#faq", id: "faq" },
 ];
 
-function WhatsAppIcon({ className = "w-[18px] h-[18px]" }: { className?: string }) {
+function WhatsAppIcon({ className = "w-[18px] h-[18px] shrink-0" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" className={className} aria-hidden="true">
       <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4 0 .1 0 .7-.2 1.2Z" />
     </svg>
   );
@@ -32,14 +33,26 @@ export function Navbar() {
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
-  // Shrink on scroll
+  // Shrink on scroll (throttled via requestAnimationFrame with full cleanup)
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+    let rafId: number | null = null;
+    const updateScrolled = () => {
+      rafId = null;
+      const next = window.scrollY > 40;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
-    handleScroll();
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateScrolled);
+    };
+    updateScrolled();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
   // Scroll-spy with rootMargin '-45% 0px -50% 0px'
@@ -133,16 +146,17 @@ export function Navbar() {
     }
   };
 
-  const whatsappUrl =
-    "https://wa.me/916376399485?text=Hi%20GrowX%20Media%2C%20I%27d%20like%20to%20talk%20about%20a%20project.";
+  const whatsappUrl = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(
+    siteConfig.defaultWhatsappMessage
+  )}`;
 
   return (
     <>
       <header className="sticky top-0 z-40 w-full pt-3 px-3.5 pb-0 pointer-events-none">
         <div
-          className={`pointer-events-auto mx-auto h-[68px] flex items-center justify-between rounded-full border border-[rgba(13,31,18,0.12)] bg-white/80 backdrop-blur-[14px] backdrop-saturate-[1.4] pl-4 sm:pl-[26px] pr-2 transition-[max-width,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.9,0.3,1)] ${scrolled
-            ? "max-w-[880px] shadow-[0_20px_40px_-18px_rgba(10,59,24,0.6)]"
-            : "max-w-[1120px] shadow-[0_10px_30px_-20px_rgba(10,59,24,0.5)]"
+          className={`pointer-events-auto mx-auto h-[68px] flex items-center justify-between rounded-full border border-[rgba(13,31,18,0.12)] bg-white/95 pl-4 sm:pl-[26px] pr-2 transition-[max-width,box-shadow] duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] ${scrolled
+            ? "max-w-[880px] shadow-[0_12px_28px_-14px_rgba(10,59,24,0.35)]"
+            : "max-w-[1120px] shadow-[0_8px_22px_-14px_rgba(10,59,24,0.28)]"
             }`}
         >
           {/* Logo on Left */}
@@ -210,7 +224,7 @@ export function Navbar() {
               onClick={() => handleWhatsAppClick()}
               className="inline-flex items-center gap-2 bg-[#0A3B18] text-white font-semibold text-sm px-[18px] py-[11px] rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(10,59,24,0.6)] focus-visible:outline-2 focus-visible:outline-brand-green"
             >
-              <WhatsAppIcon className="w-[18px] h-[18px] text-[#B7EF5C]" />
+              <WhatsAppIcon className="w-[18px] h-[18px] shrink-0 text-[#B7EF5C]" />
               <span>Chat on WhatsApp</span>
             </a>
           </div>
@@ -225,7 +239,7 @@ export function Navbar() {
               className="inline-flex items-center gap-1.5 bg-[#0A3B18] text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-full transition-transform active:scale-95 shadow-sm"
               aria-label="Chat on WhatsApp"
             >
-              <WhatsAppIcon className="w-4 h-4 text-[#B7EF5C]" />
+              <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#B7EF5C]" />
               <span>WhatsApp</span>
             </a>
 
@@ -236,7 +250,7 @@ export function Navbar() {
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
             >
-              <Menu className="w-6 h-6" />
+              <Menu className="w-6 h-6 shrink-0" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -286,7 +300,7 @@ export function Navbar() {
                 className="p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-[#B7EF5C]"
                 aria-label="Close navigation menu"
               >
-                <X className="w-7 h-7" />
+                <X className="w-7 h-7 shrink-0" aria-hidden="true" />
               </button>
             </div>
 
@@ -316,11 +330,11 @@ export function Navbar() {
             {/* Drawer Footer: Tap-to-Call and Full-Width Lime CTA */}
             <div className="flex flex-col gap-4 border-t border-white/10 pt-6">
               <a
-                href="tel:+916376399485"
-                className="inline-flex items-center justify-center gap-2 text-white/90 hover:text-[#B7EF5C] font-semibold text-base py-2 transition-colors"
+                href={siteConfig.telHref}
+                className="inline-flex items-center justify-center gap-2 text-white/90 hover:text-[#B7EF5C] font-semibold [font-variant-numeric:tabular-nums_lining-nums] text-base py-2 transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#B7EF5C]" />
-                <span>+91 63763 99485</span>
+                <Phone className="w-4 h-4 shrink-0 text-[#B7EF5C]" aria-hidden="true" />
+                <span>{siteConfig.phone}</span>
               </a>
 
               <a
@@ -333,7 +347,7 @@ export function Navbar() {
                 }}
                 className="w-full bg-[#B7EF5C] hover:bg-[#a6e644] text-[#0D1F12] font-display font-bold text-base py-4 px-6 rounded-full flex items-center justify-center gap-2.5 shadow-lg transition-transform active:scale-98"
               >
-                <WhatsAppIcon className="w-5 h-5 text-[#0D1F12]" />
+                <WhatsAppIcon className="w-5 h-5 shrink-0 text-[#0D1F12]" />
                 <span>Chat on WhatsApp</span>
               </a>
             </div>

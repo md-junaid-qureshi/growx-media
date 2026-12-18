@@ -54,7 +54,7 @@ export function About() {
             className="inline-flex items-center gap-2 bg-brand-deepForest text-white font-display font-semibold text-base px-7 py-4 rounded-full transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(10,59,24,0.6)] focus-visible:outline-2 focus-visible:outline-brand-green group w-fit"
           >
             <span>Let’s build your next chapter</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-[-12deg]" />
+            <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-[-12deg]" aria-hidden="true" />
           </a>
         </div>
       </div>

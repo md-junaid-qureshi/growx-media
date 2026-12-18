@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { trackEvent } from "@/lib/track";
-import { SITE_DOMAIN, SITE_URL } from "@/lib/site";
+import { SITE_DOMAIN, SITE_URL, siteConfig } from "@/lib/site";
 
 const serviceOptions = [
   "Website Development",
@@ -56,7 +56,7 @@ export function Contact() {
     const message = `Hi GrowX Media, I’m ${name}${business ? " from " + business : ""
       }. I need help with: ${service}.${details ? " " + details : ""}`;
 
-    const waUrl = `https://wa.me/916376399485?text=${encodeURIComponent(message)}`;
+    const waUrl = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(message)}`;
 
     // Try opening new tab, with fallback if blocked by popup-blocker
     const win = window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -87,13 +87,13 @@ export function Contact() {
             <div className="mt-8">
               {/* Tap Link 1: Call or WhatsApp */}
               <a
-                href="tel:+916376399485"
+                href={siteConfig.telHref}
                 className="group block font-display font-bold [font-variant-numeric:tabular-nums_lining-nums] text-2xl sm:text-[34px] lg:text-[38px] leading-tight tracking-tight text-brand-darkText border-b-2 border-brand-border py-4 transition-all duration-200 hover:text-brand-green hover:border-brand-green hover:pl-2"
               >
                 <small className="block font-sans font-medium text-sm text-brand-mutedText tracking-normal mb-1">
                   Call or WhatsApp
                 </small>
-                +91 63763 99485
+                {siteConfig.phone}
               </a>
 
               {/* Tap Link 2: Website */}

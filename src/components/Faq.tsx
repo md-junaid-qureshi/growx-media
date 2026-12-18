@@ -45,8 +45,9 @@ export function Faq() {
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-brand-mutedText shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180 text-brand-green" : ""
+                    className={`w-5 h-5 shrink-0 text-brand-mutedText transition-transform duration-200 ${isOpen ? "rotate-180 text-brand-green" : ""
                       }`}
+                    aria-hidden="true"
                   />
                 </button>
 

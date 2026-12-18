@@ -5,10 +5,10 @@ import { trackEvent } from "@/lib/track";
 export function CtaBand() {
   return (
     <div className="bg-brand-lime text-brand-darkText py-24 sm:py-28 overflow-hidden relative select-none">
-      {/* Big Slowly Rotating X */}
+      {/* Big Decorative X */}
       <span
         aria-hidden="true"
-        className="absolute -right-16 -top-24 font-display font-bold text-[380px] sm:text-[520px] leading-none text-[#0D1F12]/[0.07] pointer-events-none animate-spinSlow select-none"
+        className="absolute -right-16 -top-24 font-display font-bold text-[380px] sm:text-[520px] leading-none text-[#0D1F12]/[0.07] pointer-events-none select-none"
       >
         X
       </span>

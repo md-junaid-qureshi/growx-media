@@ -6,12 +6,13 @@ import { About } from "@/components/About";
 import { Services } from "@/components/Services";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { Process } from "@/components/Process";
+import { CoursesAndCertificates } from "@/components/CoursesAndCertificates";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, siteConfig } from "@/lib/site";
 
 export default function Home() {
   const structuredData = {
@@ -24,7 +25,7 @@ export default function Home() {
         "url": `${SITE_URL}/`,
         "logo": `${SITE_URL}/assets/growxmedia-logo.png`,
         "image": `${SITE_URL}/assets/growxmedia-logo.png`,
-        "telephone": "+916376399485",
+        "telephone": `+${siteConfig.phoneRaw}`,
         "founder": {
           "@type": "Person",
           "name": "Nitin Tailor",
@@ -76,6 +77,7 @@ export default function Home() {
           <Services />
           <FeaturedWork />
           <Process />
+          <CoursesAndCertificates />
           <CtaBand />
           <Faq />
           <Contact />
