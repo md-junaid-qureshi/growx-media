@@ -1,9 +1,8 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 import { MSME_BADGE_TEXT, SITE_DOMAIN, SITE_URL, siteConfig, isValidProfileUrl } from "@/lib/site";
 import { trackEvent } from "@/lib/track";
@@ -31,6 +30,7 @@ const exploreLinks = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "Process", href: "#process" },
+  { label: "Courses", href: "#courses" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
@@ -40,10 +40,7 @@ const whatsappHref = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(
 )}`;
 
 export function Footer() {
-  const footerRef = useRef<HTMLElement>(null);
-  const isInView = useInView(footerRef, { once: true, amount: 0.12 });
   const shouldReduceMotion = useReducedMotion();
-
   const socialLinks = [
     { name: "Instagram", url: siteConfig.socials.instagram, icon: InstagramIcon },
     { name: "Facebook", url: siteConfig.socials.facebook, icon: FacebookIcon },
@@ -65,30 +62,25 @@ export function Footer() {
       );
       const contactEl = document.getElementById("contact");
       if (contactEl) {
-        contactEl.scrollIntoView({ behavior: shouldReduceMotion ? "auto" : "smooth" });
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        contactEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
       }
     }
   };
 
   const scrollToTop = () => {
     if (typeof window !== "undefined") {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({
         top: 0,
-        behavior: shouldReduceMotion ? "auto" : "smooth",
+        behavior: reduced ? "auto" : "smooth",
       });
     }
   };
 
-  const colInitial = shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 };
-  const colAnimate =
-    shouldReduceMotion || isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 };
-
   return (
-    <footer
-      ref={footerRef}
-      className="relative overflow-hidden bg-brand-forest text-white pt-[96px] pb-[40px]"
-    >
-      {/* 1px Top Edge Line fading lime to transparent, draws left to right */}
+    <footer className="relative overflow-hidden bg-brand-forest text-white pt-[96px] pb-[40px]">
+      {/* 1px Top Edge Line fading lime to transparent */}
       <motion.div
         aria-hidden="true"
         className="absolute top-0 left-0 right-0 h-px origin-left"
@@ -96,12 +88,13 @@ export function Footer() {
           background:
             "linear-gradient(90deg, #B7EF5C 0%, rgba(183, 239, 92, 0) 100%)",
         }}
-        initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
-        animate={shouldReduceMotion || isInView ? { scaleX: 1 } : { scaleX: 0 }}
+        initial={shouldReduceMotion ? false : { scaleX: 0.35 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, amount: "some" }}
         transition={
           shouldReduceMotion
             ? { duration: 0 }
-            : { duration: 1, ease: [0.22, 1, 0.36, 1] }
+            : { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
         }
       />
 
@@ -138,35 +131,17 @@ export function Footer() {
             <stop offset="100%" stopColor="#B7EF5C" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <motion.path
+        <path
           d="M20 20L380 380"
           stroke="url(#footer-x-grad-1)"
           strokeWidth="1.5"
           strokeLinecap="round"
-          initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-          animate={
-            shouldReduceMotion || isInView ? { pathLength: 1 } : { pathLength: 0 }
-          }
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : { duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }
-          }
         />
-        <motion.path
+        <path
           d="M380 20L20 380"
           stroke="url(#footer-x-grad-2)"
           strokeWidth="1.5"
           strokeLinecap="round"
-          initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-          animate={
-            shouldReduceMotion || isInView ? { pathLength: 1 } : { pathLength: 0 }
-          }
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : { duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }
-          }
         />
       </svg>
 
@@ -176,12 +151,13 @@ export function Footer() {
           {/* Column 1: Brand */}
           <motion.div
             className="col-span-full min-[1000px]:col-span-1"
-            initial={colInitial}
-            animate={colAnimate}
+            initial={shouldReduceMotion ? false : { opacity: 0.9, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
-                : { duration: 0.6, delay: 0, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 0.45, delay: 0, ease: [0.22, 1, 0.36, 1] }
             }
           >
             <Link
@@ -217,12 +193,13 @@ export function Footer() {
 
           {/* Column 2: Services */}
           <motion.div
-            initial={colInitial}
-            animate={colAnimate}
+            initial={shouldReduceMotion ? false : { opacity: 0.9, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
-                : { duration: 0.6, delay: 0.09, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }
             }
           >
             <h3 className="font-display font-semibold text-[13px] leading-[1.15] tracking-[-0.015em] text-white/50 mb-4">
@@ -249,12 +226,13 @@ export function Footer() {
 
           {/* Column 3: Explore */}
           <motion.div
-            initial={colInitial}
-            animate={colAnimate}
+            initial={shouldReduceMotion ? false : { opacity: 0.9, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
-                : { duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }
             }
           >
             <h3 className="font-display font-semibold text-[13px] leading-[1.15] tracking-[-0.015em] text-white/50 mb-4">
@@ -281,12 +259,13 @@ export function Footer() {
           {/* Column 4: Talk to us */}
           <motion.div
             className="col-span-full min-[1000px]:col-span-1 flex flex-col items-start"
-            initial={colInitial}
-            animate={colAnimate}
+            initial={shouldReduceMotion ? false : { opacity: 0.9, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
             transition={
               shouldReduceMotion
                 ? { duration: 0 }
-                : { duration: 0.6, delay: 0.27, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }
             }
           >
             <h3 className="font-display font-semibold text-[13px] leading-[1.15] tracking-[-0.015em] text-white/50 mb-4">

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { trackEvent } from "@/lib/track";
 
 interface ServiceTile {
@@ -157,23 +156,15 @@ export function Services() {
 
         {/* Bento Grid (8 tiles: 2/1/1, 1/1/2, 2/2) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-14">
-          {tiles.map((tile, i) => (
-            <motion.a
+          {tiles.map((tile) => (
+            <a
               key={tile.svc}
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 handleSelectService(tile.svc);
               }}
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{
-                duration: 0.6,
-                delay: (i % 4) * 0.08,
-                ease: [0.2, 0.9, 0.3, 1],
-              }}
-              className={`relative overflow-hidden min-h-[230px] p-7 border flex flex-col justify-end group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_40px_-24px_rgba(10,59,24,0.5)] cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-green ${tile.span2 ? "lg:col-span-2 rounded-[34px]" : "col-span-1 rounded-[20px]"
+              className={`relative overflow-hidden min-h-[230px] p-7 border flex flex-col justify-end group transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_20px_36px_-20px_rgba(10,59,24,0.35)] cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-green ${tile.span2 ? "lg:col-span-2 rounded-[34px]" : "col-span-1 rounded-[20px]"
                 } ${tile.colorClass}`}
             >
               {/* Animated Floating SVG Icon */}
@@ -194,7 +185,7 @@ export function Services() {
                 <span>{tile.cta}</span>
                 <span>→</span>
               </em>
-            </motion.a>
+            </a>
           ))}
         </div>
       </div>

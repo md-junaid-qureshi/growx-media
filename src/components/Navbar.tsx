@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { trackEvent } from "@/lib/track";
 import { siteConfig } from "@/lib/site";
 
@@ -24,119 +24,172 @@ function WhatsAppIcon({ className = "w-[18px] h-[18px] shrink-0" }: { className?
   );
 }
 
+interface PillMetrics {
+  left: number;
+  width: number;
+  visible: boolean;
+  instantPosition: boolean;
+}
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [pillMetrics, setPillMetrics] = useState<PillMetrics>({
+    left: 0,
+    width: 0,
+    visible: false,
+    instantPosition: true,
+  });
 
+  const shouldReduceMotion = useReducedMotion();
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const wasPillVisibleRef = useRef(false);
 
-  // Shrink on scroll (throttled via requestAnimationFrame with full cleanup)
+  const currentHighlightId = hoveredId !== null ? hoveredId : activeId;
+
+  const updatePillForId = useCallback((targetId: string | null) => {
+    if (!targetId) {
+      wasPillVisibleRef.current = false;
+      setPillMetrics((prev) =>
+        prev.visible ? { ...prev, visible: false } : prev
+      );
+      return;
+    }
+
+    const el = linkRefs.current[targetId];
+    if (!el) return;
+
+    const nextLeft = el.offsetLeft;
+    const nextWidth = el.offsetWidth;
+    const shouldSnapPosition = !wasPillVisibleRef.current;
+    wasPillVisibleRef.current = true;
+
+    setPillMetrics({
+      left: nextLeft,
+      width: nextWidth,
+      visible: true,
+      instantPosition: shouldSnapPosition,
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    updatePillForId(currentHighlightId);
+  }, [currentHighlightId, updatePillForId]);
+
+  useEffect(() => {
+    const handlePillResize = () => updatePillForId(currentHighlightId);
+    window.addEventListener("resize", handlePillResize, { passive: true });
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(handlePillResize).catch(() => {});
+    }
+    return () => window.removeEventListener("resize", handlePillResize);
+  }, [currentHighlightId, updatePillForId]);
+
+  // Cached section positions + rAF passive scroll (zero getBoundingClientRect() layout reads during scroll)
   useEffect(() => {
     let rafId: number | null = null;
-    const updateScrolled = () => {
-      rafId = null;
-      const next = window.scrollY > 40;
-      setScrolled((prev) => (prev === next ? prev : next));
+    let ranges: { id: string; top: number; bottom: number }[] = [];
+
+    const measureSections = () => {
+      const scrollTop = window.scrollY;
+      ranges = navLinks
+        .map((link) => {
+          const el = document.getElementById(link.id);
+          if (!el) return null;
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + scrollTop;
+          return { id: link.id, top, bottom: top + rect.height };
+        })
+        .filter((item): item is { id: string; top: number; bottom: number } => item !== null);
     };
+
+    const updateOnScroll = () => {
+      rafId = null;
+      const y = window.scrollY;
+      const nextScrolled = y > 40;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+
+      const probeY = y + window.innerHeight * 0.45;
+      let matchedId: string | null = null;
+      for (const r of ranges) {
+        if (probeY >= r.top && probeY <= r.bottom) {
+          matchedId = r.id;
+          break;
+        }
+      }
+      setActiveId((prev) => (prev === matchedId ? prev : matchedId));
+    };
+
     const handleScroll = () => {
       if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateScrolled);
+      rafId = window.requestAnimationFrame(updateOnScroll);
     };
-    updateScrolled();
+
+    const handleResize = () => {
+      measureSections();
+      updateOnScroll();
+    };
+
+    measureSections();
+    updateOnScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
     };
   }, []);
 
-  // Scroll-spy with rootMargin '-45% 0px -50% 0px'
-  useEffect(() => {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-
-    navLinks.forEach((link) => {
-      const el = document.getElementById(link.id);
-      if (el) sectionObserver.observe(el);
-    });
-
-    // Observer for Hero / #top: when in view, no link is active and indicator is hidden
-    const heroObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setActiveId(null);
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-
-    const heroEl = document.getElementById("top") || document.querySelector("section.hero");
-    if (heroEl) heroObserver.observe(heroEl);
-
-    return () => {
-      sectionObserver.disconnect();
-      heroObserver.disconnect();
-    };
-  }, []);
-
   // Handle drawer body scroll lock, Escape key, and focus trap
   useEffect(() => {
-    if (drawerOpen) {
-      document.body.style.overflow = "hidden";
+    if (!drawerOpen) {
+      document.body.style.overflow = "";
+      return;
+    }
 
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
-          setDrawerOpen(false);
-          hamburgerRef.current?.focus();
-        }
+    document.body.style.overflow = "hidden";
 
-        // Focus trap
-        if (e.key === "Tab" && drawerRef.current) {
-          const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          );
-          if (focusable.length === 0) return;
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setDrawerOpen(false);
+        hamburgerRef.current?.focus();
+      }
 
-          if (e.shiftKey) {
-            if (document.activeElement === first) {
-              last.focus();
-              e.preventDefault();
-            }
-          } else {
-            if (document.activeElement === last) {
-              first.focus();
-              e.preventDefault();
-            }
+      if (e.key === "Tab" && drawerRef.current) {
+        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            last.focus();
+            e.preventDefault();
+          }
+        } else {
+          if (document.activeElement === last) {
+            first.focus();
+            e.preventDefault();
           }
         }
-      };
+      }
+    };
 
-      window.addEventListener("keydown", handleKeyDown);
-      return () => {
-        document.body.style.overflow = "";
-        window.removeEventListener("keydown", handleKeyDown);
-      };
-    } else {
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
       document.body.style.overflow = "";
-    }
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [drawerOpen]);
-
-  const currentHighlightId = hoveredId !== null ? hoveredId : activeId;
 
   const handleWhatsAppClick = () => {
     try {
@@ -154,15 +207,15 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 w-full pt-3 px-3.5 pb-0 pointer-events-none">
         <div
-          className={`pointer-events-auto mx-auto h-[68px] flex items-center justify-between rounded-full border border-[rgba(13,31,18,0.12)] bg-white/95 pl-4 sm:pl-[26px] pr-2 transition-[max-width,box-shadow] duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] ${scrolled
-            ? "max-w-[880px] shadow-[0_12px_28px_-14px_rgba(10,59,24,0.35)]"
-            : "max-w-[1120px] shadow-[0_8px_22px_-14px_rgba(10,59,24,0.28)]"
+          className={`nav-enter pointer-events-auto mx-auto flex items-center justify-between rounded-full border border-[rgba(13,31,18,0.12)] pl-4 sm:pl-[26px] pr-2 transition-[max-width,height,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled
+            ? "max-w-[920px] h-[62px] bg-white shadow-[0_14px_32px_-14px_rgba(10,59,24,0.32)]"
+            : "max-w-[1120px] h-[68px] bg-white/95 shadow-[0_8px_22px_-14px_rgba(10,59,24,0.22)]"
             }`}
         >
           {/* Logo on Left */}
           <Link
             href="#top"
-            className="flex items-center transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand-green rounded-lg"
+            className="flex items-center transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-brand-green rounded-lg"
             aria-label="GrowX Media home"
           >
             <div className="relative h-10 sm:h-11 w-32 sm:w-36 flex items-center">
@@ -177,38 +230,45 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Links (820px and above) with Lime Sliding Indicator */}
+          {/* Desktop Links (820px and above) with GPU-composited sliding pill */}
           <nav
             className="relative hidden min-[820px]:flex items-center gap-[2px] font-medium text-[15px]"
             onMouseLeave={() => setHoveredId(null)}
             aria-label="Main Navigation"
           >
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-0 bottom-0 left-0 rounded-full bg-[#B7EF5C] shadow-xs will-change-transform ${
+                pillMetrics.instantPosition || shouldReduceMotion
+                  ? "transition-opacity duration-150 ease-out"
+                  : "transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              }`}
+              style={{
+                width: pillMetrics.width,
+                transform: `translate3d(${pillMetrics.left}px, 0, 0)`,
+                opacity: pillMetrics.visible ? 1 : 0,
+              }}
+            />
+
             {navLinks.map((link) => {
               const isHighlighted = currentHighlightId === link.id;
 
               return (
                 <a
                   key={link.name}
+                  ref={(el) => {
+                    linkRefs.current[link.id] = el;
+                  }}
                   href={link.href}
                   onMouseEnter={() => setHoveredId(link.id)}
                   onFocus={() => setHoveredId(link.id)}
                   onBlur={() => setHoveredId(null)}
-                  className={`relative z-10 py-[9px] px-[17px] rounded-full text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-brand-green ${isHighlighted
-                    ? "text-[#0D1F12] font-semibold"
-                    : "text-brand-darkText/80 hover:text-brand-darkText font-medium"
-                    }`}
+                  className={`relative z-10 py-[9px] px-[17px] rounded-full text-[15px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-green ${
+                    isHighlighted
+                      ? "text-[#0D1F12] font-semibold"
+                      : "text-brand-darkText/80 hover:text-brand-darkText font-medium"
+                  }`}
                 >
-                  {isHighlighted && (
-                    <motion.span
-                      layoutId="navSlidingIndicator"
-                      className="absolute inset-0 bg-[#B7EF5C] rounded-full -z-10 shadow-xs"
-                      transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 32,
-                      }}
-                    />
-                  )}
                   <span>{link.name}</span>
                 </a>
               );
@@ -221,10 +281,10 @@ export function Navbar() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => handleWhatsAppClick()}
-              className="inline-flex items-center gap-2 bg-[#0A3B18] text-white font-semibold text-sm px-[18px] py-[11px] rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(10,59,24,0.6)] focus-visible:outline-2 focus-visible:outline-brand-green"
+              onClick={handleWhatsAppClick}
+              className="group inline-flex items-center gap-2 bg-[#0A3B18] text-white font-semibold text-sm px-[18px] py-[11px] rounded-full transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(10,59,24,0.6)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-brand-green"
             >
-              <WhatsAppIcon className="w-[18px] h-[18px] shrink-0 text-[#B7EF5C]" />
+              <WhatsAppIcon className="w-[18px] h-[18px] shrink-0 text-[#B7EF5C] transition-transform duration-200 group-hover:scale-110" />
               <span>Chat on WhatsApp</span>
             </a>
           </div>
@@ -235,7 +295,7 @@ export function Navbar() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => handleWhatsAppClick()}
+              onClick={handleWhatsAppClick}
               className="inline-flex items-center gap-1.5 bg-[#0A3B18] text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-full transition-transform active:scale-95 shadow-sm"
               aria-label="Chat on WhatsApp"
             >
@@ -261,16 +321,15 @@ export function Navbar() {
         {drawerOpen && (
           <motion.div
             ref={drawerRef}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -14 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-50 bg-[#0B2910] text-white flex flex-col justify-between p-6 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
           >
-            {/* Drawer Header with Logo & Close Button */}
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <Link
                 href="#top"
@@ -304,14 +363,17 @@ export function Navbar() {
               </button>
             </div>
 
-            {/* 5 Nav Links in Large Type with Staggered Slide-in */}
             <nav className="flex flex-col gap-6 my-auto py-6" aria-label="Mobile Drawer Navigation">
-              {navLinks.map((link, idx) => (
+              {navLinks.map((link, index) => (
                 <motion.div
                   key={link.name}
-                  initial={{ opacity: 0, x: -24 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 + idx * 0.06, duration: 0.3, ease: [0.2, 0.9, 0.3, 1] }}
+                  transition={{
+                    duration: 0.25,
+                    delay: shouldReduceMotion ? 0 : 0.04 + index * 0.045,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 >
                   <a
                     href={link.href}
@@ -327,7 +389,6 @@ export function Navbar() {
               ))}
             </nav>
 
-            {/* Drawer Footer: Tap-to-Call and Full-Width Lime CTA */}
             <div className="flex flex-col gap-4 border-t border-white/10 pt-6">
               <a
                 href={siteConfig.telHref}

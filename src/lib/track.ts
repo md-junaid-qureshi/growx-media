@@ -1,7 +1,7 @@
 declare global {
   interface Window {
-    gtag?: (...args: any[]) => void;
-    fbq?: (...args: any[]) => void;
+    gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -10,7 +10,7 @@ export type TrackEventName = "whatsapp_click" | "service_select" | "generate_lea
 export interface TrackParams {
   location?: "hero" | "nav" | "float" | "cta" | "footer" | "contact";
   service?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export function trackEvent(name: TrackEventName, params?: TrackParams) {

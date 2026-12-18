@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Award,
@@ -150,10 +150,7 @@ function CertificateTemplateArtwork({
 }
 
 export function CoursesAndCertificates() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.06 });
   const shouldReduceMotion = useReducedMotion();
-
   const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -182,7 +179,6 @@ export function CoursesAndCertificates() {
   return (
     <section
       id="courses"
-      ref={sectionRef}
       className="py-24 sm:py-32 bg-brand-lightBg overflow-hidden"
     >
       <div className="max-w-[1180px] mx-auto px-6">
@@ -204,7 +200,7 @@ export function CoursesAndCertificates() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-brand-deepForest text-white font-display font-semibold text-base px-6 py-3.5 rounded-full transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(10,59,24,0.5)] focus-visible:outline-2 focus-visible:outline-brand-green w-fit shrink-0"
+            className="inline-flex items-center gap-2 bg-brand-deepForest text-white font-display font-semibold text-base px-6 py-3.5 rounded-full transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-10px_rgba(10,59,24,0.5)] focus-visible:outline-2 focus-visible:outline-brand-green w-fit shrink-0"
           >
             <span>Enquire for training</span>
             <ArrowUpRight className="w-4 h-4 shrink-0 text-brand-lime" aria-hidden="true" />
@@ -213,25 +209,10 @@ export function CoursesAndCertificates() {
 
         {/* Part A — Courses Grid (6 Cards) */}
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {COURSE_ITEMS.map((course, idx) => (
-            <motion.article
+          {COURSE_ITEMS.map((course) => (
+            <article
               key={course.id}
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              animate={
-                shouldReduceMotion || isInView
-                  ? { opacity: 1, y: 0 }
-                  : { opacity: 0, y: 20 }
-              }
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : {
-                      duration: 0.45,
-                      delay: idx * 0.06,
-                      ease: [0.22, 1, 0.36, 1],
-                    }
-              }
-              className="group bg-white border border-brand-border rounded-[24px] p-7 flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-brand-green/50 hover:shadow-[0_18px_36px_-18px_rgba(10,59,24,0.16)]"
+              className="group bg-white border border-brand-border rounded-[24px] p-7 flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1.5 hover:border-brand-green/50 hover:shadow-[0_18px_36px_-18px_rgba(10,59,24,0.18)]"
             >
               <div>
                 <div className="w-12 h-12 rounded-[14px] bg-brand-lightBg border border-brand-border text-brand-green flex items-center justify-center transition-colors duration-200 group-hover:bg-brand-deepForest group-hover:text-brand-lime group-hover:border-brand-deepForest">
@@ -263,7 +244,7 @@ export function CoursesAndCertificates() {
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
 
@@ -285,24 +266,9 @@ export function CoursesAndCertificates() {
           </div>
 
           <div className="mt-8 -mx-6 px-6 pb-2 flex gap-4 overflow-x-auto snap-x snap-mandatory touch-pan-x no-scrollbar lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible">
-            {CERTIFICATE_ITEMS.map((cert, idx) => (
-              <motion.div
+            {CERTIFICATE_ITEMS.map((cert) => (
+              <div
                 key={cert.id}
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                animate={
-                  shouldReduceMotion || isInView
-                    ? { opacity: 1, y: 0 }
-                    : { opacity: 0, y: 20 }
-                }
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : {
-                        duration: 0.45,
-                        delay: 0.1 + idx * 0.06,
-                        ease: [0.22, 1, 0.36, 1],
-                      }
-                }
                 className="shrink-0 w-[76vw] max-w-[300px] snap-center lg:w-full lg:max-w-none lg:shrink"
               >
                 <button
@@ -312,7 +278,7 @@ export function CoursesAndCertificates() {
                     setActiveCert(cert);
                   }}
                   aria-label={`View certificate for ${cert.studentName} — ${cert.programTitle}`}
-                  className="group w-full h-full text-left bg-white border border-brand-border rounded-[20px] p-3 flex flex-col transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-brand-green/50 hover:shadow-[0_18px_36px_-18px_rgba(10,59,24,0.18)] focus-visible:outline-2 focus-visible:outline-brand-green cursor-pointer"
+                  className="group w-full h-full text-left bg-white border border-brand-border rounded-[20px] p-3 flex flex-col transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-brand-green/50 hover:shadow-[0_18px_36px_-18px_rgba(10,59,24,0.2)] focus-visible:outline-2 focus-visible:outline-brand-green cursor-pointer"
                 >
                   <div className="relative w-full aspect-[3/2] rounded-[12px] overflow-hidden bg-brand-lightBg border border-brand-border/60">
                     {cert.image ? (
@@ -351,22 +317,32 @@ export function CoursesAndCertificates() {
                     </div>
                   </div>
                 </button>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Accessible Certificate Lightbox Modal (mounts only when clicked) */}
+      {/* Accessible Certificate Lightbox Modal (mounts only when clicked, smooth scale+fade entrance) */}
       {activeCert && (
-        <div
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
           onClick={() => setActiveCert(null)}
           className="fixed inset-0 z-50 bg-brand-forest/90 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="cert-modal-title"
         >
-          <div
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0.9, scale: 0.96, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
+            }
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-4xl bg-white rounded-[28px] p-4 sm:p-6 shadow-2xl border border-brand-border"
           >
@@ -415,8 +391,8 @@ export function CoursesAndCertificates() {
               </span>
               <span>Press Esc to close</span>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
     </section>
   );

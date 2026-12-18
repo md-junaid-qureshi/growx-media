@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { trackEvent } from "@/lib/track";
 import { SITE_DOMAIN, SITE_URL, siteConfig } from "@/lib/site";
 
@@ -18,6 +18,7 @@ const serviceOptions = [
 ];
 
 export function Contact() {
+  const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState({
     name: "",
     business: "",
@@ -69,12 +70,16 @@ export function Contact() {
     <section id="contact" className="py-24 sm:py-32 overflow-hidden">
       <div className="max-w-[1180px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-start">
-          {/* Left Column: Headline and 3 Large Tap Links (Slide-in from left) */}
+          {/* Left Column: Headline and 3 Large Tap Links */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.6, ease: [0.2, 0.9, 0.3, 1] }}
+            initial={shouldReduceMotion ? false : { opacity: 0.9, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+            }
           >
             <h2 className="font-display font-bold text-[34px] sm:text-[54px] lg:text-[68px] leading-[1.02] tracking-[-0.025em] [text-wrap:balance] text-brand-darkText">
               Let’s talk about<br />
@@ -122,12 +127,16 @@ export function Contact() {
             </div>
           </motion.div>
 
-          {/* Right Column: Clean Form Card (Slide-in from right) */}
+          {/* Right Column: Clean Form Card */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.6, ease: [0.2, 0.9, 0.3, 1] }}
+            initial={shouldReduceMotion ? false : { opacity: 0.9, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : { duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }
+            }
           >
             <form
               onSubmit={handleSubmit}

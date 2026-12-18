@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk, Hanken_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { LenisProvider } from "@/components/LenisProvider";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { IS_PRODUCTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -138,7 +137,7 @@ export default function RootLayout({
         )}
 
         <ScrollProgressBar />
-        <LenisProvider>{children}</LenisProvider>
+        {children}
       </body>
     </html>
   );

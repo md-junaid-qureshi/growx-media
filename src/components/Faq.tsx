@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const faqs = [
   {
@@ -25,6 +25,7 @@ const faqs = [
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section id="faq" className="py-24 sm:py-28">
@@ -51,18 +52,20 @@ export function Faq() {
                   />
                 </button>
 
-                <AnimatePresence>
+                <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      initial={{ opacity: 0, height: 0 }}
+                      initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="pt-2 pb-4 max-w-[65ch]"
+                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                      transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
                     >
-                      <p className="font-sans font-normal text-brand-mutedText text-base sm:text-[17px] leading-[1.65] [text-wrap:pretty]">
-                        {faq.a}
-                      </p>
+                      <div className="pt-2 pb-4 max-w-[65ch]">
+                        <p className="font-sans font-normal text-brand-mutedText text-base sm:text-[17px] leading-[1.65] [text-wrap:pretty]">
+                          {faq.a}
+                        </p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>

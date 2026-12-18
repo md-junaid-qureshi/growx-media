@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 const steps = [
   {
@@ -26,19 +26,21 @@ function StepItem({
   step,
   index,
   progress,
+  reducedMotion,
 }: {
   step: (typeof steps)[0];
   index: number;
-  progress: any;
+  progress: MotionValue<number>;
+  reducedMotion: boolean;
 }) {
   const threshold = index / (steps.length - 1);
-  const opacity = useTransform(progress, [threshold - 0.1, threshold], [0.35, 1]);
-  const scale = useTransform(progress, [threshold - 0.05, threshold], [0.95, 1]);
+  const opacity = useTransform(progress, [threshold - 0.14, threshold], [0.5, 1]);
+  const scale = useTransform(progress, [threshold - 0.1, threshold], [0.97, 1]);
 
   return (
     <motion.div
-      style={{ opacity, scale }}
-      className="relative pt-12 transition-all duration-300"
+      style={reducedMotion ? undefined : { opacity, scale }}
+      className="relative pt-12"
     >
       {/* Circle Marker */}
       <div className="absolute left-0 top-1 w-[22px] h-[22px] rounded-full bg-[#F7FAF4] border-[3px] border-brand-green shadow-[0_0_0_7px_rgba(22,141,26,0.18)]" />
@@ -55,12 +57,11 @@ function StepItem({
 
 export function Process() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 75%", "end 60%"],
+    offset: ["start 82%", "end 58%"],
   });
-
-  const lineWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <section id="process" ref={sectionRef} className="py-24 sm:py-32">
@@ -70,15 +71,15 @@ export function Process() {
           to real progress.
         </h2>
 
-        {/* 4 Steps with Scroll-Linked Fill Line */}
+        {/* 4 Steps with GPU-composited Scroll-Linked Fill Line (scaleX, zero layout reflow) */}
         <div className="relative mt-16">
           {/* Background Track Line */}
           <div className="hidden sm:block absolute left-0 top-[13px] h-[3px] w-full bg-brand-border" />
 
           {/* Animated Green Fill Line */}
           <motion.div
-            style={{ width: lineWidth }}
-            className="hidden sm:block absolute left-0 top-[13px] h-[3px] bg-brand-green origin-left z-0"
+            style={shouldReduceMotion ? { scaleX: 1 } : { scaleX: scrollYProgress }}
+            className="hidden sm:block absolute left-0 top-[13px] h-[3px] w-full bg-brand-green origin-left z-0"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 relative z-10">
@@ -88,6 +89,7 @@ export function Process() {
                 step={step}
                 index={idx}
                 progress={scrollYProgress}
+                reducedMotion={shouldReduceMotion}
               />
             ))}
           </div>

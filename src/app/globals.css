@@ -72,26 +72,25 @@
   }
 }
 
-/* Lenis smooth scrolling styles */
-html.lenis,
-html.lenis body {
-  height: auto;
+/* Pure CSS scroll-linked top progress bar (zero JS overhead) */
+.scroll-progress-fill {
+  transform: scaleX(0);
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
+@supports (animation-timeline: scroll()) {
+  @keyframes scrollProgressGrow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
+  .scroll-progress-fill {
+    animation: scrollProgressGrow linear both;
+    animation-timeline: scroll(root block);
+  }
 }
 
 /* Custom Minimalist Scrollbar */
@@ -112,53 +111,78 @@ html.lenis body {
   background: #168D1A;
 }
 
-/* Hero Text Reveals & Keyframes */
+/* Hero Text & Collage Reveals (CSS keyframes, short durations/delays, never stuck at opacity: 0) */
 @keyframes heroUp {
   from {
-    transform: translateY(105%);
-  }
-
-  to {
-    transform: translateY(0%);
-  }
-}
-
-@keyframes heroFade {
-  from {
-    opacity: 0;
+    opacity: 0.85;
+    transform: translate3d(0, 22px, 0);
   }
 
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroSoftIn {
+  from {
+    opacity: 0.85;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes navEnter {
+  from {
+    opacity: 0.9;
+    transform: translate3d(0, -10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nav-enter {
+  animation: navEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+}
+
+@keyframes mkSwipe {
+  from {
+    background-size: 0% 100%;
+  }
+
+  to {
+    background-size: 100% 100%;
   }
 }
 
 .hero-ln-1 {
   display: block;
-  transform: translateY(105%);
-  animation: heroUp 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s forwards;
+  animation: heroUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .hero-ln-2 {
   display: block;
-  transform: translateY(105%);
-  animation: heroUp 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s forwards;
+  animation: heroUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .hero-ln-3 {
   display: block;
-  transform: translateY(105%);
-  animation: heroUp 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
+  animation: heroUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 .hero-lead-in {
-  opacity: 0;
-  animation: heroFade 0.8s 0.6s forwards;
+  animation: heroSoftIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 
 .hero-cta-in {
-  opacity: 0;
-  animation: heroFade 0.8s 0.8s forwards;
+  animation: heroSoftIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 
 /* Hero Container & Responsiveness */
@@ -286,8 +310,7 @@ html.lenis body {
   border-radius: 48px 48px 150px 48px;
   overflow: hidden;
   box-shadow: 0 24px 48px -28px rgba(10, 59, 24, 0.45);
-  opacity: 0;
-  animation: heroFade 0.6s 0.1s forwards;
+  animation: heroCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 .bl svg {
@@ -304,7 +327,7 @@ html.lenis body {
   stroke-linecap: round;
   stroke-dasharray: 640;
   stroke-dashoffset: 640;
-  animation: stageDraw 2.2s 0.7s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  animation: stageDraw 0.65s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes stageDraw {
@@ -313,33 +336,36 @@ html.lenis body {
   }
 }
 
-.tip,
-.stage-tip-circle {
+.tip {
   fill: var(--lime, #B7EF5C);
-  opacity: 0;
-  animation: heroFade 0.3s 2.8s forwards;
+  animation: heroSoftIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+@keyframes heroCardPop {
+  from {
+    opacity: 0.85;
+    transform: translate3d(0, 16px, 0) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .ob {
   position: absolute;
   transform: rotate(var(--r, 0deg));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob:hover {
+  transform: rotate(var(--r, 0deg)) translate3d(0, -6px, 0) scale(1.025);
+  z-index: 4;
 }
 
 .ob .in {
-  opacity: 0;
-  animation: pop 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) var(--dl, 0s) both;
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: translateY(50px) scale(0.88);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  animation: heroCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--dl, 0.12s) both;
 }
 
 /* 1. Browser Card (borderless floating preview) */
@@ -376,32 +402,6 @@ html.lenis body {
   box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.38);
 }
 
-.ac small {
-  font-size: 10px;
-  font-weight: 600;
-  opacity: 0.6;
-}
-
-.ac .gx {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 56px;
-  line-height: 1;
-  letter-spacing: -0.08em;
-  color: var(--dg, #0D4817);
-}
-
-.ac em {
-  font-style: normal;
-  align-self: flex-start;
-  background: #0d1f12;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 99px;
-}
-
 /* 4. Brand / Poster Card (borderless floating creative) */
 .bd {
   position: relative;
@@ -414,31 +414,7 @@ html.lenis body {
   box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.38);
 }
 
-.bd span {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 28px;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  margin-right: 4px;
-}
-
-.bd i {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--dg, #0D4817);
-}
-
-.bd i+i {
-  background: var(--g, #168D1A);
-}
-
-.bd i+i+i {
-  background: var(--lime, #B7EF5C);
-}
-
-/* Notification Chips */
+/* Notification Chips (short CSS reveal, subtle hover lift) */
 .chip {
   position: absolute;
   z-index: 5;
@@ -453,9 +429,7 @@ html.lenis body {
   font-size: 14px;
   font-weight: 600;
   box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.25);
-  opacity: 0;
-  transform: translateY(16px) scale(0.9);
-  animation: chipIn 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+  animation: heroCardPop 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--cdl, 0.2s) both;
 }
 
 .chip i {
@@ -470,38 +444,46 @@ html.lenis body {
 .chip.c1 {
   left: 2%;
   top: 3%;
-  animation-delay: 0.9s;
+  --cdl: 0.2s;
 }
 
 .chip.c2 {
   right: 2%;
   top: 5%;
-  animation-delay: 1.2s;
+  --cdl: 0.27s;
 }
 
 .chip.c3 {
   left: 6%;
   bottom: 41%;
-  animation-delay: 1.5s;
-}
-
-@keyframes chipIn {
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  --cdl: 0.34s;
 }
 
 /* Proof line */
 .hero-proof-in {
-  opacity: 0;
-  animation: heroFade 0.8s 1.2s forwards;
+  animation: heroSoftIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
 }
 
-/* Lime text marker swipe */
+/* Lime text marker highlight */
 .mk-swipe {
   background: linear-gradient(transparent 60%, #B7EF5C 60% 90%, transparent 0) no-repeat 0 0/0% 100%;
-  animation: mkSwipe 0.9s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: mkSwipe 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+@keyframes navEnter {
+  from {
+    opacity: 0.9;
+    transform: translate3d(0, -10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nav-enter {
+  animation: navEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 @keyframes mkSwipe {
@@ -554,15 +536,54 @@ html.lenis body {
 
 .trk {
   display: flex;
-  justify-content: center;
-  gap: 44px;
   width: max-content;
-  min-width: 100%;
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: 40px;
   line-height: 1;
   letter-spacing: -0.03em;
+}
+
+.trk-set {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding-right: 44px;
+  flex-shrink: 0;
+}
+
+.trk-left {
+  animation: marqueeLeft 34s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.trk-right {
+  animation: marqueeRight 34s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.xb:hover .trk {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .trk span {
@@ -604,7 +625,11 @@ html.lenis body {
 
   .trk {
     font-size: 28px;
+  }
+
+  .trk-set {
     gap: 30px;
+    padding-right: 30px;
   }
 
   .trk span {
@@ -859,20 +884,25 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 
-  .tile,
-  .wk,
-  .ct,
-  .chip,
-  .ob .in,
-  .bl,
-  .hero-proof-in,
+  .hero-ln-1,
+  .hero-ln-2,
+  .hero-ln-3,
   .hero-lead-in,
   .hero-cta-in,
-  .stage-tip-circle,
+  .hero-proof-in,
+  .nav-enter,
+  .bl,
+  .tip,
+  .ob .in,
+  .chip,
   .ln-path {
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .mk-swipe {
+    background-size: 100% 100% !important;
   }
 
   .st .hl {
@@ -892,20 +922,13 @@ html.lenis body {
     transition: none !important;
   }
 
-  .ring {
-    animation: none !important;
-  }
-
   .dgr .rg {
     stroke-dashoffset: 0 !important;
     transition: none !important;
   }
 
-  .dgr .orb {
-    animation: none !important;
-  }
-
   .trk {
+    animation: none !important;
     transform: none !important;
   }
 }

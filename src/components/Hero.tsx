@@ -18,7 +18,6 @@ export interface HeroProps {
 
 export function Hero({ cards }: HeroProps = {}) {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
-  const hoverStartedAtRef = useRef<number>(0);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const heroWhatsappHref = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(
@@ -39,34 +38,23 @@ export function Hero({ cards }: HeroProps = {}) {
     };
   }, []);
 
-  const playHeroVideo = (fromHover = false) => {
+  const handleTogglePlay = () => {
     const v = heroVideoRef.current;
     if (!v) return;
     v.muted = true;
-    if (fromHover && v.paused) {
-      hoverStartedAtRef.current = performance.now();
+    if (!v.getAttribute("src")) {
+      v.src = HERO_MEDIA.reelVideo;
     }
-    const p = v.play();
-    if (p && typeof p.then === "function") {
-      p.then(() => setIsPlaying(true)).catch(() => {});
+    if (v.paused) {
+      const p = v.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => setIsPlaying(true)).catch(() => {});
+      } else {
+        setIsPlaying(true);
+      }
     } else {
-      setIsPlaying(true);
-    }
-  };
-
-  const pauseHeroVideo = () => {
-    const v = heroVideoRef.current;
-    if (!v) return;
-    if (!v.paused) v.pause();
-    setIsPlaying(false);
-  };
-
-  const handleTogglePlay = () => {
-    if (isPlaying) {
-      if (performance.now() - hoverStartedAtRef.current < 600) return;
-      pauseHeroVideo();
-    } else {
-      playHeroVideo(false);
+      v.pause();
+      setIsPlaying(false);
     }
   };
 
@@ -159,7 +147,7 @@ export function Hero({ cards }: HeroProps = {}) {
                 ["--r" as string]: "-3deg",
               }}
             >
-              <div className="in bc" style={{ ["--dl" as string]: "0.5s" }}>
+              <div className="in bc" style={{ ["--dl" as string]: "0.12s" }}>
                 <Image
                   src={cards?.websiteImage || HERO_MEDIA.websiteImage}
                   alt={HERO_MEDIA.websiteAlt}
@@ -171,7 +159,7 @@ export function Hero({ cards }: HeroProps = {}) {
               </div>
             </div>
 
-            {/* 2. Reel card (1 lightweight hero video: preload="metadata", plays on click/hover) */}
+            {/* 2. Reel card (1 lightweight hero video: preload="none", plays only on explicit click/tap) */}
             <div
               className="ob"
               style={{
@@ -181,12 +169,12 @@ export function Hero({ cards }: HeroProps = {}) {
                 ["--r" as string]: "4deg",
               }}
             >
-              <div
-                className="in pc cursor-pointer"
-                style={{ ["--dl" as string]: "0.8s" }}
-                onMouseEnter={() => playHeroVideo(true)}
-                onMouseLeave={pauseHeroVideo}
+              <button
+                type="button"
+                className="in pc w-full cursor-pointer border-0 p-0 focus-visible:outline-2 focus-visible:outline-brand-lime"
+                style={{ ["--dl" as string]: "0.18s" }}
                 onClick={handleTogglePlay}
+                aria-label={isPlaying ? "Pause hero reel" : "Play hero reel"}
               >
                 {cards?.reelImage ? (
                   <div className="relative w-full h-full overflow-hidden">
@@ -201,12 +189,11 @@ export function Hero({ cards }: HeroProps = {}) {
                   <div className="relative w-full h-full overflow-hidden">
                     <video
                       ref={heroVideoRef}
-                      src={HERO_MEDIA.reelVideo}
                       poster={HERO_MEDIA.reelPoster}
                       muted
                       loop
                       playsInline
-                      preload="metadata"
+                      preload="none"
                       className="w-full h-full object-cover block"
                     />
                     {!isPlaying && (
@@ -216,7 +203,7 @@ export function Hero({ cards }: HeroProps = {}) {
                     )}
                   </div>
                 )}
-              </div>
+              </button>
             </div>
 
             {/* 3. Meta ad creative card (borderless) */}
@@ -229,7 +216,7 @@ export function Hero({ cards }: HeroProps = {}) {
                 ["--r" as string]: "-5deg",
               }}
             >
-              <div className="in ac" style={{ ["--dl" as string]: "1.1s" }}>
+              <div className="in ac" style={{ ["--dl" as string]: "0.24s" }}>
                 <div className="relative w-full h-full overflow-hidden">
                   <Image
                     src={cards?.adImage || HERO_MEDIA.adImage}
@@ -252,7 +239,7 @@ export function Hero({ cards }: HeroProps = {}) {
                 ["--r" as string]: "3deg",
               }}
             >
-              <div className="in bd" style={{ ["--dl" as string]: "1.4s" }}>
+              <div className="in bd" style={{ ["--dl" as string]: "0.3s" }}>
                 <Image
                   src={cards?.brandImage || HERO_MEDIA.brandImage}
                   alt={HERO_MEDIA.brandAlt}
